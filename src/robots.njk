@@ -2,6 +2,11 @@
 permalink: /robots.txt
 eleventyExcludeFromCollections: true
 ---
+{%- if demo %}
+# Demo: no se indexa. El sitio oficial es {{ sitio.dominio }}.
+User-agent: *
+Disallow: /
+{%- else %}
 # Buscadores y asistentes (Google, Bing, ChatGPT, Perplexity, Claude, Apple y otros) pueden leer todo menos el panel.
 User-agent: *
 Disallow: /admin/
@@ -26,3 +31,4 @@ Allow: /
 Disallow: /admin/
 
 Sitemap: {{ "/sitemap.xml" | absoluta }}
+{%- endif %}

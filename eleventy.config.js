@@ -85,6 +85,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("src/js/");
 
   eleventyConfig.addGlobalData("urlSitio", URL_SITIO);
+  // Demo en GitHub Pages (DEMO=1): la ven las personas, pero no la guardan los buscadores
+  eleventyConfig.addGlobalData("demo", process.env.DEMO === "1");
   eleventyConfig.addGlobalData("entidades", entidades);
   eleventyConfig.addGlobalData("fotosGaleria", galeriaPublicada);
   eleventyConfig.addGlobalData("version", () => Date.now().toString(36));

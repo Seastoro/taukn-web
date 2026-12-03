@@ -12,6 +12,9 @@
 <link rel="alternate" hreflang="es-CL" href="{{ contenido.es.url | absoluta }}">
 <link rel="alternate" hreflang="en" href="{{ contenido.en.url | absoluta }}">
 <link rel="alternate" hreflang="x-default" href="{{ contenido.es.url | absoluta }}">
+{%- if demo %}
+<meta name="robots" content="noindex, nofollow">
+{%- endif %}
 <meta name="theme-color" content="#24382F">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{ C.og }}">

@@ -1,0 +1,53 @@
+# Demo del sitio en GitHub Pages (https://seastoro.github.io/taukn-web/) para mostrarlo antes de tener taukn.cl.
+# No la guardan los buscadores (DEMO=1). Una vez: Settings › Pages › Source: «GitHub Actions».
+name: Demo en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: demo
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar
+        run: npm ci
+
+      - name: Generar la demo
+        env:
+          DEMO: "1"
+          PATH_PREFIX: /${{ github.event.repository.name }}/
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: npm run build
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ./_site
+
+      - name: Publicar
+        id: pages
+        uses: actions/deploy-pages@v4

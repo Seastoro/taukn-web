@@ -1,8 +1,8 @@
 /* Taükn Bosque Escuela · estilos del sitio */
 /* Fuentes propias (licencia OFL, en /fuentes) */
-@font-face { font-family: "Fraunces"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("/fuentes/fraunces-latin-full-normal.woff2") format("woff2"); }
-@font-face { font-family: "Fraunces"; font-style: italic; font-display: swap; font-weight: 100 900; src: url("/fuentes/fraunces-latin-full-italic.woff2") format("woff2"); }
-@font-face { font-family: "Nunito"; font-style: normal; font-display: swap; font-weight: 200 1000; src: url("/fuentes/nunito-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("../fuentes/fraunces-latin-full-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-style: italic; font-display: swap; font-weight: 100 900; src: url("../fuentes/fraunces-latin-full-italic.woff2") format("woff2"); }
+@font-face { font-family: "Nunito"; font-style: normal; font-display: swap; font-weight: 200 1000; src: url("../fuentes/nunito-latin-wght-normal.woff2") format("woff2"); }
 
 :root {
   --papel: #F6F1E6;
