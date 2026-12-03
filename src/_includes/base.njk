@@ -1,0 +1,87 @@
+{%- import "iconos.njk" as i -%}
+{%- set C = contenido[idioma or "es"] -%}
+{%- set wa = "https://wa.me/" + sitio.whatsapp -%}
+<!doctype html>
+<html lang="{{ C.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ C.titulo }}</title>
+<meta name="description" content="{{ C.descripcion }}">
+<link rel="canonical" href="{{ C.url | absoluta }}">
+<link rel="alternate" hreflang="es-CL" href="{{ contenido.es.url | absoluta }}">
+<link rel="alternate" hreflang="en" href="{{ contenido.en.url | absoluta }}">
+<link rel="alternate" hreflang="x-default" href="{{ contenido.es.url | absoluta }}">
+<meta name="theme-color" content="#24382F">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="{{ C.og }}">
+<meta property="og:site_name" content="{{ sitio.nombre }}">
+<meta property="og:title" content="{{ C.titulo }}">
+<meta property="og:description" content="{{ C.descripcion }}">
+<meta property="og:url" content="{{ C.url | absoluta }}">
+<meta property="og:image" content="{% fotoUrl "/fotos/escuela/lago-villarrica.jpg", 1600, true %}">
+<meta property="og:image:alt" content="{{ C.og_alt | esc }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fuentes/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fuentes/nunito-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/main.css?v={{ version }}">
+{{ ld_extra | safe if ld_extra }}
+</head>
+<body>
+<a class="saltar" href="#contenido">{{ C.saltar }}</a>
+
+{%- if sitio.aviso.mostrar and (sitio.aviso.texto_en if idioma == "en" else sitio.aviso.texto) %}
+<div class="aviso-top"><div class="cont">{{ i.hoja(16) }}<span>{{ sitio.aviso.texto_en if idioma == "en" else sitio.aviso.texto }}</span><a href="{{ C.url }}#visita">{{ C.nav_visita }} {{ i.flecha(12) }}</a></div></div>
+{%- endif %}
+
+<header class="cab" data-cab>
+  <div class="cont">
+    <a href="{{ C.url }}" class="marca" aria-label="{{ sitio.nombre }}"><img src="/logo.svg" alt="" width="132" height="59"></a>
+    <nav class="nav" aria-label="{{ 'Main' if idioma == 'en' else 'Principal' }}">
+      {%- for n in C.nav %}
+      <a href="{{ C.url }}{{ n[0] }}">{{ n[1] }}</a>
+      {%- endfor %}
+    </nav>
+    <div class="cab-der">
+      <a href="{{ C.otro.url }}" class="idioma" hreflang="{{ C.otro.lang }}" lang="{{ C.otro.lang }}" aria-label="{{ C.otro.nombre }}">{{ C.otro.corto }}</a>
+      <a href="{{ C.url }}#visita" class="bt bt-s">{{ C.nav_visita }}</a>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+{{ content | safe }}
+</main>
+
+<footer class="pie">
+  <div class="cont cols">
+    <div class="pie-marca">
+      <img src="/logo-claro.svg" alt="{{ sitio.nombre }}" width="170" height="76" loading="lazy">
+      <p>{{ C.pie.lema }}</p>
+    </div>
+    <div>
+      <p class="ey">{{ C.pie.donde }}</p>
+      <p>{{ sitio.direccion }}</p>
+      <p>{{ sitio.comuna }}, {{ sitio.region }}{{ ", Chile" if idioma == "en" }}</p>
+      <a href="{{ sitio | mapa }}" rel="noopener">{{ C.pie.maps }}</a>
+    </div>
+    <div>
+      <p class="ey">{{ C.pie.escribe }}</p>
+      <a href="{{ wa }}">WhatsApp {{ sitio.whatsapp_visible }}</a>
+      {%- if sitio.instagram %}
+      <a href="{{ sitio.instagram }}" rel="me">Instagram @{{ sitio.instagram_usuario }}</a>
+      {%- endif %}
+      {%- for p in sitio.perfiles %}
+      <a href="{{ p }}" rel="me">{{ p | replace("https://", "") | replace("www.", "") }}</a>
+      {%- endfor %}
+      <a href="{{ C.url }}#visita">{{ C.pie.visita }}</a>
+    </div>
+  </div>
+  <div class="cont legal"><span>© {{ "now" | fecha_anio }} {{ sitio.nombre }}</span><a href="#contenido">{{ C.pie.arriba }} ↑</a></div>
+</footer>
+
+<script src="/js/sitio.js?v={{ version }}" defer data-wa="{{ sitio.whatsapp }}"></script>
+</body>
+</html>

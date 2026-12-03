@@ -1,0 +1,69 @@
+# Publica el sitio en el hosting (cPanel, taukn.cl) cada vez que hay un cambio en main, también los que se guardan desde el panel /admin.
+# Datos de acceso: GitHub > Settings > Secrets and variables > Actions (FTP_SERVIDOR, FTP_USUARIO, FTP_CLAVE).
+name: Publicar en el hosting
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 50
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Instalar
+        run: npm ci
+
+      # La dirección sale de src/_data/sitio.json («dominio»)
+      - name: Generar el sitio
+        run: npm run build
+
+      - name: Revisar datos de acceso
+        id: acceso
+        env:
+          SERVIDOR: ${{ secrets.FTP_SERVIDOR }}
+        run: |
+          if [ -n "$SERVIDOR" ]; then echo "listo=si" >> "$GITHUB_OUTPUT"; else echo "::warning::Faltan los datos FTP en Settings > Secrets and variables > Actions. El sitio se generó pero no se subió."; fi
+
+      - name: Subir al hosting
+        if: steps.acceso.outputs.listo == 'si'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVIDOR }}
+          username: ${{ secrets.FTP_USUARIO }}
+          password: ${{ secrets.FTP_CLAVE }}
+          protocol: ftps
+          local-dir: ./_site/
+          server-dir: ./
+
+      # Bing y otros buscadores (IndexNow) se enteran al tiro de lo que cambió
+      - name: Avisar a los buscadores
+        if: steps.acceso.outputs.listo == 'si'
+        continue-on-error: true
+        env:
+          ANTES: ${{ github.event.before }}
+        run: |
+          if [ -n "$ANTES" ] && git cat-file -e "$ANTES^{commit}" 2>/dev/null; then
+            export CAMBIOS="$(git diff --name-only "$ANTES" "$GITHUB_SHA")"
+          fi
+          node scripts/indexnow.mjs

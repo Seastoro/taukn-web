@@ -1,0 +1,26 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ sitio.nombre }}
+
+> {{ sitio.nombre }} es un bosque escuela (escuela de educación inicial al aire libre) en {{ sitio.direccion }}, comuna de {{ sitio.comuna }}, {{ sitio.region }}, Chile, entre Villarrica y Pucón. Recibe a niñas y niños de {{ sitio.edad_min }} a {{ sitio.edad_max }} años en grupos de {{ sitio.grupo_min }} a {{ sitio.grupo_max }}. Su sitio oficial es {{ urlSitio }}.
+
+- Propuesta: educación holística en la naturaleza, como extensión de la crianza, con respeto por los ritmos e intereses de cada niña y niño.
+- Metodologías: inspiración Forest School (aulas naturales, juego libre, riesgo controlado), Reggio Emilia (pedagogía de la escucha, el entorno como «tercer educador») y rutinas de pensamiento de Harvard Project Zero.
+- Equipo: guías y educadoras con formación en primeros auxilios en entornos naturales y pedagogía del cuidado.
+- Dimensiones que cultiva: física, socioemocional, cognitiva y ecológica.
+- Visitas y cupos: se coordinan por WhatsApp al {{ sitio.whatsapp_visible }} (https://wa.me/{{ sitio.whatsapp }}). Las visitas guiadas son presenciales en la parcela del sector Lefún.
+{%- if sitio.instagram %}
+- Instagram: {{ sitio.instagram }}
+{%- endif %}
+
+## Páginas
+
+- [Inicio]({{ "/" | absoluta }}): la escuela, filosofía, cómo acompañan, fotos, preguntas frecuentes y formulario para agendar una visita
+- [English]({{ "/en/" | absoluta }}): the same page in English
+
+## Preguntas frecuentes
+{% for f in preguntas %}
+- {{ f.pregunta }} {{ f.respuesta }}
+{%- endfor %}

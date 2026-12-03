@@ -1,0 +1,80 @@
+[
+  {
+    "foto": "/fotos/galeria/huerto-de-frutillas.jpg",
+    "texto": "Un niño revisa las frutillas del huerto en los cajones de cultivo",
+    "texto_en": "A boy checks the strawberries in the garden beds",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/ronda-en-el-bosque.jpg",
+    "texto": "Niñas y niños sentados en ronda entre los árboles, con sus bicicletas de equilibrio al lado",
+    "texto_en": "Children sitting in a circle among the trees, balance bikes beside them",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/carretilla-de-compost.jpg",
+    "texto": "El grupo llena una carretilla con compost para el huerto",
+    "texto_en": "The group fills a wheelbarrow with compost for the garden",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/funcion-de-titeres.jpg",
+    "texto": "Una función de títeres dentro de la escuelita",
+    "texto_en": "A puppet show inside the little school",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/charco-con-botas.jpg",
+    "texto": "Un niño con botas de agua mira su reflejo en un charco",
+    "texto_en": "A child in rain boots looks into a puddle",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/lectura-bajo-el-arbol.jpg",
+    "texto": "Lectura de cuentos sobre una manta, bajo el árbol del columpio",
+    "texto_en": "Story time on a blanket under the swing tree",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/jugando-con-agua.jpg",
+    "texto": "Juego con agua, palas y cucharones",
+    "texto_en": "Playing with water, spades and ladles",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/arbol-familiar.jpg",
+    "texto": "Una guía muestra al grupo el árbol de las familias",
+    "texto_en": "A guide shows the group the family tree",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/riego-del-huerto.jpg",
+    "texto": "Una niña riega las plantas del huerto con su balde",
+    "texto_en": "A girl waters the garden with her bucket",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/bloques-de-madera.jpg",
+    "texto": "Construcción con bloques de madera",
+    "texto_en": "Building with wooden blocks",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/siembra-de-almacigos.jpg",
+    "texto": "Siembra de almácigos en el jardín de la escuela",
+    "texto_en": "Planting seedlings in the school garden",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/juego-en-la-alfombra.jpg",
+    "texto": "Juego de ritmo y movimiento en la alfombra",
+    "texto_en": "A rhythm and movement game on the rug",
+    "publicado": true
+  },
+  {
+    "foto": "/fotos/galeria/ronda-con-familias.jpg",
+    "texto": "Ronda con las familias en el patio de la parcela",
+    "texto_en": "A circle with the families in the yard",
+    "publicado": true
+  }
+]

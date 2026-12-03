@@ -1,0 +1,15 @@
+{
+  "name": "taukn-web",
+  "version": "1.0.0",
+  "description": "Sitio de Taükn Bosque Escuela (Villarrica): escuela, filosofía, fotos, preguntas y visita por WhatsApp. Generado con Eleventy.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "dev": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.2",
+    "@11ty/eleventy-img": "^6.0.4"
+  }
+}

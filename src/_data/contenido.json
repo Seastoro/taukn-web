@@ -1,0 +1,288 @@
+{
+  "es": {
+    "lang": "es-CL",
+    "og": "es_CL",
+    "url": "/",
+    "otro": { "url": "/en/", "corto": "EN", "nombre": "English version", "lang": "en" },
+    "titulo": "Taükn Bosque Escuela · Educación al aire libre en Villarrica, de 3 a 5 años",
+    "descripcion": "Bosque escuela en Lefún, camino Villarrica - Pucón. Niñas y niños de 3 a 5 años aprenden en aulas naturales, en grupos de 8 a 10. Agenda tu visita por WhatsApp.",
+    "og_alt": "Niñas y niños de Taükn juegan en la orilla del lago Villarrica, con la cordillera atrás",
+    "saltar": "Ir al contenido",
+    "nav": [
+      ["#escuela", "La escuela"],
+      ["#filosofia", "Filosofía"],
+      ["#fotos", "Fotos"],
+      ["#preguntas", "Preguntas"]
+    ],
+    "nav_visita": "Agendar visita",
+    "hero": {
+      "h1": "Taükn Bosque Escuela · Educación al aire libre en Villarrica",
+      "titulo": "Aquí se aprende afuera, al ritmo de cada uno.",
+      "bajada": "Somos una extensión natural de la crianza en la Araucanía lacustre. Acompañamos las primeras etapas del desarrollo en un entorno verde y seguro, con un respeto profundo por los ritmos de cada niña y niño.",
+      "datos": [
+        "Recibimos a niñas y niños de 3 a 5 años",
+        "Trabajamos en grupos de 8 a 10",
+        "Estamos en el km 10 del camino Villarrica - Pucón"
+      ],
+      "btn": "Agendar una visita",
+      "btn2": "Escribir por WhatsApp",
+      "foto_alt": "Niñas y niños de Taükn juegan en la orilla del lago Villarrica, con la cordillera atrás",
+      "foto_pie": "Una mañana en la orilla del lago Villarrica"
+    },
+    "escuela": {
+      "ey": "Un espacio de aprendizaje vivo",
+      "h2": "Creemos que la infancia es un territorio sagrado.",
+      "p": [
+        "Está llena de curiosidad, juego y descubrimiento. Nuestra escuelita y sus aulas naturales son el lugar donde cada niña y niño crece, se expresa y aprende en conexión y respeto con el medio ambiente.",
+        "Aquí la educación no se apura ni se estandariza: se vive, se siente y se construye juntos día a día, respetando los ritmos e intereses de cada ser."
+      ],
+      "foto_alt": "La escuelita de Taükn, una casa de madera entre árboles nativos, con el columpio en el pasto",
+      "lugar": "Ruta Villarrica - Pucón km 10, sector Lefún"
+    },
+    "filosofia": {
+      "ey": "La filosofía que nos inspira",
+      "h2": "Integramos tres metodologías reconocidas en todo el mundo.",
+      "items": [
+        {
+          "ey": "Inspiración Forest School",
+          "titulo": "Aulas naturales",
+          "texto": "Promovemos el aprendizaje al aire libre, en contacto directo con el entorno. Fomentamos el juego libre, la resolución de problemas y el riesgo controlado como motor de autoconfianza."
+        },
+        {
+          "ey": "El niño como protagonista",
+          "titulo": "Reggio Emilia",
+          "texto": "Practicamos la pedagogía de la escucha y valoramos el entorno natural como un «tercer educador» que inspira calma, asombro y creatividad."
+        },
+        {
+          "ey": "Harvard Project Zero",
+          "titulo": "Rutinas de pensamiento",
+          "texto": "Usamos herramientas pedagógicas que despiertan la observación, la reflexión, la curiosidad y el análisis crítico desde la primera infancia."
+        }
+      ]
+    },
+    "cerca": {
+      "ey": "Una experiencia cercana",
+      "h2": "Acompañamos a cada niña y niño de cerca.",
+      "items": [
+        {
+          "titulo": "Los grupos son de 8 a 10 niñas y niños.",
+          "texto": "Con un grupo chico damos una atención cercana y personal, y acompañamos los procesos emocionales, los ritmos y los intereses de cada uno."
+        },
+        {
+          "titulo": "Nuestras guías observan, escuchan y acompañan.",
+          "texto": "Son facilitadoras con formación en primeros auxilios en entornos naturales y en pedagogía del cuidado."
+        }
+      ],
+      "dim_titulo": "Cultivamos cuatro dimensiones del ser",
+      "dimensiones": [
+        ["Física", "Desarrollan la motricidad y el equilibrio."],
+        ["Socioemocional", "Crecen en empatía y resiliencia."],
+        ["Cognitiva", "Despiertan la curiosidad y el pensamiento."],
+        ["Ecológica", "Aprenden a respetar la biodiversidad."]
+      ]
+    },
+    "fotos": {
+      "ey": "Nuestra escuelita",
+      "h2": "Así se ven nuestros días.",
+      "bajada": "Un recorrido por nuestros espacios, las aulas naturales y lo que aprendemos al aire libre. Toca una foto para verla completa.",
+      "cerrar": "Cerrar",
+      "ant": "Foto anterior",
+      "sig": "Foto siguiente"
+    },
+    "comunidad": {
+      "ey": "Una comunidad viva",
+      "cita": "Taükn es una propuesta pensada para familias que entienden la educación como una extensión de la crianza: que aman y cuidan la naturaleza, respetan los tiempos de desarrollo de sus hijas e hijos y valoran el juego y el bienestar emocional como la base del aprendizaje."
+    },
+    "preguntas": {
+      "ey": "Lo que más nos preguntan",
+      "h2": "Preguntas de las familias.",
+      "bajada": "Si tu duda no está acá, escríbenos y te respondemos.",
+      "otra": "Hacer otra pregunta"
+    },
+    "visita": {
+      "ey": "Ven a conocernos",
+      "h2": "Agenda una visita a la parcela.",
+      "texto": "Coordinamos visitas en el sector Lefún para conversar sobre la propuesta pedagógica, conocer el entorno y responder tus dudas con calma.",
+      "llegar": "Cómo llegar",
+      "directo": "¿Prefieres escribir directo?",
+      "nombre": "¿Cómo te llamas?",
+      "nombre_ph": "Tu nombre",
+      "hijo": "¿Cómo se llama tu hija o hijo?",
+      "hijo_ph": "Opcional",
+      "edad": "¿Qué edad tiene?",
+      "edades": ["Menos de 3", "3 años", "4 años", "5 años"],
+      "quiero": "¿Qué te gustaría?",
+      "opciones": ["Visitar la escuela", "Consultar cupos", "Las dos cosas"],
+      "horario": "¿Cuándo te acomoda la visita?",
+      "horarios": ["En la mañana", "En la tarde", "Me adapto"],
+      "comentario": "¿Algo que quieras contarnos?",
+      "comentario_ph": "Ej: venimos llegando a Pucón y buscamos un espacio al aire libre para nuestra hija.",
+      "vista": "Esto nos llega por WhatsApp",
+      "enviar": "Enviar por WhatsApp",
+      "privado": "El sitio no guarda tus datos: el mensaje sale desde tu propio WhatsApp.",
+      "msg": {
+        "hola": "Hola Taükn!",
+        "soy": "Soy",
+        "Visitar la escuela": "Me gustaría agendar una visita a la escuela",
+        "Consultar cupos": "Me gustaría consultar si hay cupos",
+        "Las dos cosas": "Me gustaría agendar una visita y consultar si hay cupos",
+        "para": "para",
+        "mi_hijo": "mi hija o hijo",
+        "anios": "",
+        "acomoda": "La visita me acomoda",
+        "adapto": "Me adapto al horario que tengan."
+      }
+    },
+    "pie": {
+      "lema": "Educación holística en la naturaleza, en la Araucanía lacustre.",
+      "donde": "Dónde estamos",
+      "escribe": "Escríbenos",
+      "visita": "Agendar una visita",
+      "arriba": "Volver arriba",
+      "maps": "Abrir en Google Maps"
+    }
+  },
+  "en": {
+    "lang": "en",
+    "og": "en_US",
+    "url": "/en/",
+    "otro": { "url": "/", "corto": "ES", "nombre": "Versión en español", "lang": "es" },
+    "titulo": "Taükn Forest School · Outdoor early years education in Villarrica, Chile (ages 3–5)",
+    "descripcion": "Forest school near Villarrica and Pucón, Chile. Children aged 3 to 5 learn in outdoor classrooms, in groups of 8 to 10. Book a visit on WhatsApp.",
+    "og_alt": "Taükn children play on the shore of Lake Villarrica, with the mountains behind",
+    "saltar": "Skip to content",
+    "nav": [
+      ["#escuela", "The school"],
+      ["#filosofia", "Approach"],
+      ["#fotos", "Photos"],
+      ["#preguntas", "FAQ"]
+    ],
+    "nav_visita": "Book a visit",
+    "hero": {
+      "h1": "Taükn Forest School · Outdoor early years education in Villarrica, Chile",
+      "titulo": "Here children learn outdoors, at their own pace.",
+      "bajada": "We see school as a natural extension of family life in Chile's lake district. We support the early years in a green, safe place, with deep respect for each child's rhythm.",
+      "datos": [
+        "We welcome children aged 3 to 5",
+        "Our groups have 8 to 10 children",
+        "We're at km 10 of the Villarrica - Pucón road"
+      ],
+      "btn": "Book a visit",
+      "btn2": "Message us on WhatsApp",
+      "foto_alt": "Taükn children play on the shore of Lake Villarrica, with the mountains behind",
+      "foto_pie": "A morning on the shore of Lake Villarrica"
+    },
+    "escuela": {
+      "ey": "A living place to learn",
+      "h2": "We believe childhood is sacred ground.",
+      "p": [
+        "It is full of curiosity, play and discovery. Our little school and its outdoor classrooms are where each child grows, expresses themselves and learns in connection with, and respect for, the natural world.",
+        "Here learning is never rushed or standardised: it is lived, felt and built together day by day, following each child's own rhythm and interests."
+      ],
+      "foto_alt": "The Taükn school, a wooden house among native trees, with the swing on the lawn",
+      "lugar": "Villarrica - Pucón road km 10, Lefún"
+    },
+    "filosofia": {
+      "ey": "The ideas behind our work",
+      "h2": "We bring together three approaches known around the world.",
+      "items": [
+        {
+          "ey": "Forest School inspired",
+          "titulo": "Outdoor classrooms",
+          "texto": "Children learn outside, in direct contact with their surroundings. We encourage free play, problem solving and managed risk as a source of self-confidence."
+        },
+        {
+          "ey": "The child at the centre",
+          "titulo": "Reggio Emilia",
+          "texto": "We practise the pedagogy of listening and see nature as a «third teacher» that brings calm, wonder and creativity."
+        },
+        {
+          "ey": "Harvard Project Zero",
+          "titulo": "Thinking routines",
+          "texto": "We use teaching tools that awaken observation, reflection, curiosity and critical thinking from the earliest years."
+        }
+      ]
+    },
+    "cerca": {
+      "ey": "A close, personal experience",
+      "h2": "We walk beside each child.",
+      "items": [
+        {
+          "titulo": "Groups have 8 to 10 children.",
+          "texto": "A small group lets us give close, personal attention and follow each child's emotions, pace and interests."
+        },
+        {
+          "titulo": "Our guides observe, listen and accompany.",
+          "texto": "They are trained in wilderness first aid and in the pedagogy of care."
+        }
+      ],
+      "dim_titulo": "We nurture four sides of every child",
+      "dimensiones": [
+        ["Physical", "They build motor skills and balance."],
+        ["Social and emotional", "They grow in empathy and resilience."],
+        ["Cognitive", "They wake up curiosity and thinking."],
+        ["Ecological", "They learn to respect biodiversity."]
+      ]
+    },
+    "fotos": {
+      "ey": "Our little school",
+      "h2": "This is what our days look like.",
+      "bajada": "A walk through our spaces, our outdoor classrooms and what we learn outside. Tap a photo to see it in full.",
+      "cerrar": "Close",
+      "ant": "Previous photo",
+      "sig": "Next photo"
+    },
+    "comunidad": {
+      "ey": "A living community",
+      "cita": "Taükn is for families who see education as an extension of family life: who love and care for nature, respect their children's own timing and value play and emotional wellbeing as the foundation of learning."
+    },
+    "preguntas": {
+      "ey": "What families ask us",
+      "h2": "Questions from families.",
+      "bajada": "If your question isn't here, message us and we'll answer.",
+      "otra": "Ask another question"
+    },
+    "visita": {
+      "ey": "Come and meet us",
+      "h2": "Book a visit to the school.",
+      "texto": "We arrange visits in Lefún so you can talk with us about our approach, see the place and ask everything you need. We speak Spanish; write to us in English if you prefer.",
+      "llegar": "Get directions",
+      "directo": "Rather write directly?",
+      "nombre": "What's your name?",
+      "nombre_ph": "Your name",
+      "hijo": "What's your child's name?",
+      "hijo_ph": "Optional",
+      "edad": "How old is your child?",
+      "edades": ["Under 3", "3", "4", "5"],
+      "quiero": "What would you like?",
+      "opciones": ["Visit the school", "Ask about places", "Both"],
+      "horario": "When suits you for a visit?",
+      "horarios": ["Morning", "Afternoon", "Either"],
+      "comentario": "Anything you'd like to tell us?",
+      "comentario_ph": "E.g. we've just moved to Pucón and we're looking for an outdoor school for our daughter.",
+      "vista": "This is the WhatsApp message we'll get",
+      "enviar": "Send on WhatsApp",
+      "privado": "This site doesn't store your details: the message goes from your own WhatsApp.",
+      "msg": {
+        "hola": "Hi Taükn!",
+        "soy": "I'm",
+        "Visit the school": "I'd like to book a visit to the school",
+        "Ask about places": "I'd like to ask if you have places",
+        "Both": "I'd like to book a visit and ask if you have places",
+        "para": "for",
+        "mi_hijo": "my child",
+        "anios": " years old",
+        "acomoda": "A good time for me is",
+        "adapto": "I can fit around your schedule."
+      }
+    },
+    "pie": {
+      "lema": "Holistic outdoor education in Chile's lake district.",
+      "donde": "Where we are",
+      "escribe": "Get in touch",
+      "visita": "Book a visit",
+      "arriba": "Back to top",
+      "maps": "Open in Google Maps"
+    }
+  }
+}

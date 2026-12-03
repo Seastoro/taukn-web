@@ -1,0 +1,12 @@
+---
+permalink: /admin/.htaccess
+eleventyExcludeFromCollections: true
+---
+# Panel /admin: entra con GitHub (ventana del servicio de acceso) y guarda en la API de GitHub
+<IfModule mod_headers.c>
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://*.githubusercontent.com; connect-src 'self' https://api.github.com; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'"
+  # Permite que la ventana de inicio de sesión le avise al panel
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  Header always set X-Robots-Tag "noindex, nofollow"
+  Header always set Cache-Control "no-store"
+</IfModule>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#24382F">
+<title>Panel · Taükn</title>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/main.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Entrar -->
+<section class="entrar" data-vista="entrar" hidden>
+  <div class="entrar-caja">
+    <img src="../logo.svg" alt="Taükn Bosque Escuela" width="180" height="81">
+    <h1>Actualiza el sitio de la escuela.</h1>
+    <p>Entra con tu cuenta de GitHub. Lo que guardes acá aparece en el sitio en un par de minutos.</p>
+    <button type="button" class="bt" data-entrar>Entrar con GitHub</button>
+    <p class="aviso-panel" data-entrar-error role="alert" hidden></p>
+  </div>
+</section>
+
+<!-- Panel -->
+<div data-vista="panel" hidden>
+  <header class="cab sombra">
+    <div class="cont">
+      <a href="../" class="marca" aria-label="Ver el sitio"><img src="../logo.svg" alt="" width="132" height="59"></a>
+      <nav class="tabs-panel" aria-label="Secciones del panel">
+        <button type="button" class="opt" data-tab="fotos" aria-pressed="true">Fotos</button>
+        <button type="button" class="opt" data-tab="preguntas" aria-pressed="false">Preguntas</button>
+        <button type="button" class="opt" data-tab="datos" aria-pressed="false">Aviso y datos</button>
+      </nav>
+      <div class="usuario">
+        <a href="../" target="_blank" rel="noopener">Ver sitio ↗</a>
+        <img data-avatar alt="" width="32" height="32">
+        <button type="button" class="opt" data-salir>Salir</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="estado" data-estado role="status" aria-live="polite" hidden>
+    <div class="cont"><span class="punto" aria-hidden="true"></span><span data-estado-txt></span><a data-estado-link hidden target="_blank" rel="noopener"></a></div>
+  </div>
+
+  <main id="contenido" class="cont panel">
+    <p class="cargando" data-cargando>Cargando el sitio…</p>
+
+    <!-- FOTOS -->
+    <section data-seccion="fotos" hidden>
+      <p class="ey">Nuestra escuelita</p>
+      <h1>Fotos del sitio</h1>
+      <p class="nota">La primera foto sale más grande. Escribe qué se ve en cada una: eso leen Google y las personas que usan lector de pantalla.</p>
+      <label class="soltar" data-soltar>
+        <span class="grande">Toca para elegir fotos o arrástralas acá</span>
+        <span class="chica">Directo del celular. Se achican solas antes de subir.</span>
+        <input class="sr" type="file" accept="image/*" multiple data-fotos-input>
+      </label>
+      <ul class="lista-fotos" data-fotos></ul>
+      <div class="acciones-form"><button type="button" class="bt guardar" data-guardar="fotos">Guardar fotos</button></div>
+    </section>
+
+    <!-- PREGUNTAS -->
+    <section data-seccion="preguntas" hidden>
+      <p class="ey">Lo que más nos preguntan</p>
+      <h1>Preguntas frecuentes</h1>
+      <p class="nota">Salen en el sitio y en Google. Si no escribes la versión en inglés, la pregunta no aparece en la página en inglés.</p>
+      <ul class="lista-items" data-preguntas></ul>
+      <div class="acciones-form">
+        <button type="button" class="bt bt-o" data-agregar-pregunta>Agregar una pregunta</button>
+        <button type="button" class="bt guardar" data-guardar="preguntas">Guardar preguntas</button>
+      </div>
+    </section>
+
+    <!-- DATOS -->
+    <section data-seccion="datos" hidden>
+      <p class="ey">Lo que cambia de vez en cuando</p>
+      <h1>Aviso y datos de contacto</h1>
+      <div class="caja-datos" data-datos></div>
+      <div class="acciones-form"><button type="button" class="bt guardar" data-guardar="datos">Guardar</button></div>
+    </section>
+  </main>
+</div>
+
+<script src="admin.js" defer></script>
+</body>
+</html>

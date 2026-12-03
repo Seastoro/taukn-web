@@ -1,0 +1,222 @@
+---
+layout: base.njk
+idiomas: ["es", "en"]
+pagination:
+  data: idiomas
+  size: 1
+  alias: idioma
+permalink: "{{ contenido[idioma].url }}"
+---
+{%- import "iconos.njk" as i -%}
+{%- set C = contenido[idioma] -%}
+{%- set en = idioma == "en" -%}
+{%- set wa = "https://wa.me/" + sitio.whatsapp -%}
+{{ { "@context": "https://schema.org", "@graph": [entidades.web, entidades.escuela] } | ld | safe }}
+
+<section class="hero" aria-labelledby="hero-t">
+  <div class="cont hero-in">
+    <div class="hero-txt">
+      <h1 class="ey">{{ C.hero.h1 }}</h1>
+      <p id="hero-t" class="tit">{{ C.hero.titulo }}</p>
+      <p class="bajada">{{ C.hero.bajada }}</p>
+      <div class="acciones">
+        <a href="#visita" class="bt">{{ C.hero.btn }} {{ i.flecha() }}</a>
+        <a href="{{ wa }}" class="bt bt-o">{{ i.wa() }} {{ C.hero.btn2 }}</a>
+      </div>
+      <ul class="datos">
+        {%- for d in C.hero.datos %}
+        <li>{{ i.hoja(18) }}<span>{{ d }}</span></li>
+        {%- endfor %}
+      </ul>
+    </div>
+    <figure class="hero-foto">
+      {% foto "/fotos/escuela/lago-villarrica.jpg", C.hero.foto_alt, "(max-width: 860px) 100vw, 46vw", "", "eager" %}
+      <figcaption>{{ i.pin(14) }} {{ C.hero.foto_pie }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="escuela" class="escuela" aria-labelledby="escuela-t">
+  <div class="cont escuela-in">
+    <div class="escuela-txt rv">
+      <p class="ey">{{ C.escuela.ey }}</p>
+      <h2 id="escuela-t">{{ C.escuela.h2 }}</h2>
+      {%- for p in C.escuela.p %}
+      <p>{{ p }}</p>
+      {%- endfor %}
+    </div>
+    <figure class="escuela-foto rv">
+      {% foto "/fotos/escuela/parcela-lefun.jpg", C.escuela.foto_alt, "(max-width: 860px) 100vw, 58vw" %}
+      <figcaption>{{ i.pin(14) }} {{ C.escuela.lugar }}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="filosofia" class="filosofia" aria-labelledby="filosofia-t">
+  <div class="cont">
+    <div class="cab-sec rv">
+      <p class="ey">{{ C.filosofia.ey }}</p>
+      <h2 id="filosofia-t">{{ C.filosofia.h2 }}</h2>
+    </div>
+    <ol class="miradas">
+      {%- for m in C.filosofia.items %}
+      <li class="rv">
+        <span class="num" aria-hidden="true">0{{ loop.index }}</span>
+        <p class="ey">{{ m.ey }}</p>
+        <h3>{{ m.titulo }}</h3>
+        <p>{{ m.texto }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="cerca" aria-labelledby="cerca-t">
+  <div class="cont cerca-in">
+    <div class="rv">
+      <p class="ey">{{ C.cerca.ey }}</p>
+      <h2 id="cerca-t">{{ C.cerca.h2 }}</h2>
+      <div class="puntos">
+        {%- for p in C.cerca.items %}
+        <div>
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.texto }}</p>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+    <div class="dimensiones rv">
+      <h3 class="ey">{{ C.cerca.dim_titulo }}</h3>
+      <dl>
+        {%- for d in C.cerca.dimensiones %}
+        <div><dt>{{ d[0] }}</dt><dd>{{ d[1] }}</dd></div>
+        {%- endfor %}
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="fotos" class="fotos" aria-labelledby="fotos-t">
+  <div class="cont">
+    <div class="cab-sec rv">
+      <p class="ey">{{ C.fotos.ey }}</p>
+      <h2 id="fotos-t">{{ C.fotos.h2 }}</h2>
+      <p class="bajada-sec">{{ C.fotos.bajada }}</p>
+    </div>
+    <ul class="mosaico">
+      {%- for f in fotosGaleria %}
+      {%- set t = (f.texto_en or f.texto) if en else f.texto %}
+      <li class="rv">
+        <a href="{% fotoUrl f.foto, 1600 %}" data-foto data-texto="{{ t | esc }}" aria-label="{{ t | esc }}">{% foto f.foto, t, "(max-width: 560px) 50vw, (max-width: 1000px) 33vw, 25vw" %}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="comunidad" aria-labelledby="comunidad-t">
+  <div class="cont">
+    <p id="comunidad-t" class="ey rv">{{ C.comunidad.ey }}</p>
+    <blockquote class="rv"><p>“{{ C.comunidad.cita }}”</p></blockquote>
+  </div>
+</section>
+
+<section id="preguntas" class="preguntas" aria-labelledby="preguntas-t">
+  <div class="cont preguntas-in">
+    <div class="rv">
+      <p class="ey">{{ C.preguntas.ey }}</p>
+      <h2 id="preguntas-t">{{ C.preguntas.h2 }}</h2>
+      <p>{{ C.preguntas.bajada }}</p>
+      <a href="{{ wa }}" class="enlace">{{ C.preguntas.otra }} {{ i.flecha(12) }}</a>
+    </div>
+    {%- set faqLd = [] %}
+    <div class="faq">
+      {%- for f in preguntas %}
+      {%- set q = f.pregunta_en if en else f.pregunta %}
+      {%- set r = f.respuesta_en if en else f.respuesta %}
+      {%- if q and r %}
+      {%- set _x = faqLd.push({ "@type": "Question", "name": q, "acceptedAnswer": { "@type": "Answer", "text": r } }) %}
+      <details>
+        <summary><h3>{{ q }}</h3><span class="mas" aria-hidden="true"></span></summary>
+        <p>{{ r }}</p>
+      </details>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+    {{ { "@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faqLd } | ld | safe }}
+  </div>
+</section>
+
+<section id="visita" class="visita" aria-labelledby="visita-t">
+  <div class="visita-foto" aria-hidden="true">{% foto "/fotos/escuela/parcela-lefun.jpg", "", "(max-width: 860px) 100vw, 40vw" %}</div>
+  <div class="cont visita-in">
+    <div class="visita-izq rv">
+      <p class="ey">{{ C.visita.ey }}</p>
+      <h2 id="visita-t">{{ C.visita.h2 }}</h2>
+      <p>{{ C.visita.texto }}</p>
+      <ul class="datos datos-claro">
+        <li>{{ i.pin(18) }}<span>{{ sitio.direccion }}, {{ sitio.comuna }}</span></li>
+      </ul>
+      <div class="acciones">
+        <a href="{{ sitio | mapa }}" class="bt bt-claro" rel="noopener">{{ C.visita.llegar }} {{ i.flecha() }}</a>
+      </div>
+      <p class="directo">{{ C.visita.directo }} <a href="{{ wa }}">{{ sitio.whatsapp_visible }}</a></p>
+    </div>
+
+    <form class="form-visita" data-visita novalidate>
+      <div class="grupo">
+        <label for="v-nombre" class="etq">{{ C.visita.nombre }}</label>
+        <input id="v-nombre" class="campo" type="text" data-campo="nombre" placeholder="{{ C.visita.nombre_ph }}" autocomplete="name">
+      </div>
+      <div class="grupo">
+        <label for="v-hijo" class="etq">{{ C.visita.hijo }}</label>
+        <input id="v-hijo" class="campo" type="text" data-campo="hijo" placeholder="{{ C.visita.hijo_ph }}" autocomplete="off">
+      </div>
+      <fieldset>
+        <legend class="etq">{{ C.visita.edad }}</legend>
+        <div class="opts" data-opcion="edad">
+          {%- for x in C.visita.edades %}
+          <button type="button" class="opt" data-valor="{{ x }}" aria-pressed="false">{{ x }}</button>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="etq">{{ C.visita.quiero }}</legend>
+        <div class="opts" data-opcion="quiero">
+          {%- for x in C.visita.opciones %}
+          <button type="button" class="opt" data-valor="{{ x }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ x }}</button>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="etq">{{ C.visita.horario }}</legend>
+        <div class="opts" data-opcion="horario">
+          {%- for x in C.visita.horarios %}
+          <button type="button" class="opt" data-valor="{{ x }}" aria-pressed="{{ 'true' if loop.last else 'false' }}">{{ x }}</button>
+          {%- endfor %}
+        </div>
+      </fieldset>
+      <div class="grupo">
+        <label for="v-comentario" class="etq">{{ C.visita.comentario }}</label>
+        <textarea id="v-comentario" class="campo" rows="3" data-campo="comentario" placeholder="{{ C.visita.comentario_ph }}"></textarea>
+      </div>
+      <div class="grupo">
+        <p class="etq">{{ C.visita.vista }}</p>
+        <p class="vista" data-vista aria-live="polite">{{ C.visita.msg.hola }}</p>
+      </div>
+      <a href="{{ wa }}" class="bt bt-wa" data-enviar>{{ i.wa(18) }} {{ C.visita.enviar }}</a>
+      <p class="privado">{{ C.visita.privado }}</p>
+      <script type="application/json" data-msg>{{ C.visita.msg | jsonSeguro | safe }}</script>
+    </form>
+  </div>
+</section>
+
+<dialog class="visor" data-visor aria-label="{{ C.fotos.ey }}">
+  <figure>
+    <img data-visor-img src="data:," alt="">
+    <figcaption data-visor-txt></figcaption>
+  </figure>
+  <button type="button" class="visor-b visor-cerrar" data-visor-cerrar aria-label="{{ C.fotos.cerrar }}">{{ i.cruz() }}</button>
+  <button type="button" class="visor-b visor-ant" data-visor-ant aria-label="{{ C.fotos.ant }}">{{ i.izq() }}</button>
+  <button type="button" class="visor-b visor-sig" data-visor-sig aria-label="{{ C.fotos.sig }}">{{ i.der() }}</button>
+</dialog>

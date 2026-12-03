@@ -1,0 +1,84 @@
+---
+permalink: /.htaccess
+eleventyExcludeFromCollections: true
+---
+{%- set host = sitio.dominio | replace("https://", "") | replace("http://", "") -%}
+# Configuración del sitio en el hosting (Apache / LiteSpeed). Se genera desde src/hosting/htaccess.njk.
+
+Options -Indexes
+DirectoryIndex index.html
+ErrorDocument 403 /404.html
+ErrorDocument 404 /404.html
+
+# Archivo interno de la publicación automática: no se muestra
+<Files ".ftp-deploy-sync-state.json">
+  Require all denied
+</Files>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Una sola dirección: https://{{ host }}. Con www, por http{% if sitio.dominios_extra | length %} o desde {{ sitio.dominios_extra | join(", ") }}{% endif %} se redirige ahí.
+  # (La validación del certificado del hosting pasa sin redirigir.)
+  RewriteCond %{REQUEST_URI} !^/\.well-known/(acme-challenge|pki-validation|cpanel-dcv)/
+  RewriteCond %{HTTP_HOST} !^{{ host | replace(".", "\\.") | safe }}$ [NC]
+  RewriteRule ^ https://{{ host }}%{REQUEST_URI} [R=301,L]
+  RewriteCond %{REQUEST_URI} !^/\.well-known/(acme-challenge|pki-validation|cpanel-dcv)/
+  RewriteCond %{HTTPS} off
+  RewriteRule ^ https://{{ host }}%{REQUEST_URI} [R=301,L]
+
+  # El sitio solo se lee: cualquier otro tipo de petición se rechaza
+  RewriteCond %{REQUEST_METHOD} !^(GET|HEAD)$
+  RewriteRule ^ - [F]
+
+  # Archivos ocultos (salvo .well-known), respaldos y archivos de trabajo: no se entregan
+  RewriteRule (^|/)\.(?!well-known(/|$)) - [F]
+  RewriteRule \.(bak|backup|old|orig|save|swp|tmp|temp|log|sql|sqlite|db|env|ini|conf|cfg|sh|lock|md|map|zip|tar|gz|tgz|rar|7z|php\d?|phtml|phar|cgi|pl|py)$ - [F,NC]
+  RewriteRule (^|/)(package(-lock)?\.json|composer\.(json|lock)|error_log|node_modules|\.git)(/|$) - [F,NC]
+
+  # CSS y JS con versión en la dirección (?v=...) se pueden guardar por mucho tiempo
+  RewriteCond %{QUERY_STRING} ^v=[a-z0-9]+$
+  RewriteRule \.(css|js)$ - [E=VERSIONADO:1]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddDefaultCharset utf-8
+  AddType image/webp .webp
+  AddType font/woff2 .woff2
+  AddType image/svg+xml .svg
+  AddCharset utf-8 .css .js .svg .xml .txt
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Solo recursos del propio sitio (las fuentes también se sirven desde acá)
+  Header always set Content-Security-Policy "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), usb=()"
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+  Header always set X-Permitted-Cross-Domain-Policies "none"
+
+  # El servidor no cuenta qué programas usa
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # El panel /admin define su propia memoria (admin/.htaccess)
+  SetEnvIf Request_URI "^/admin(/|$)" ES_ADMIN
+
+  # Las páginas se revisan siempre; las fotos se guardan en el navegador
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache" env=!ES_ADMIN
+  </FilesMatch>
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable" env=VERSIONADO
+  </FilesMatch>
+  <FilesMatch "\.(webp|avif|jpg|jpeg|png|svg|ico|woff2)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json application/xml image/svg+xml
+</IfModule>

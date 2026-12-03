@@ -1,0 +1,83 @@
+/* Panel de Taükn. Usa la base del sitio (main.css) y suma lo propio del panel. */
+body { min-height: 100vh; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.aviso-panel { padding: 12px 14px; border-radius: 12px; background: #F6D9D2; color: #7A2617; font-size: 15px; }
+
+/* Entrar */
+.entrar { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--papel-2); }
+.entrar-caja { max-width: 440px; display: flex; flex-direction: column; gap: 18px; align-items: flex-start; }
+.entrar h1 { font: 400 clamp(36px, 6vw, 52px)/1.05 var(--serif); font-variation-settings: "SOFT" 100; color: var(--bosque); }
+.entrar p { color: var(--suave); }
+
+/* Encabezado */
+.tabs-panel { display: flex; gap: 8px; margin-left: auto; }
+.usuario { display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; }
+.usuario a { text-decoration: none; color: var(--suave); }
+.usuario img { width: 32px; height: 32px; border-radius: 50%; background: var(--salvia-c); }
+.usuario img:not([src]) { display: none; }
+
+/* Barra de estado */
+.estado { position: sticky; top: 76px; z-index: 35; background: var(--salvia-c); }
+.estado .cont { display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 15px; font-weight: 600; }
+.estado .punto { width: 10px; height: 10px; border-radius: 50%; background: #C9962C; animation: latido 1.2s ease-in-out infinite; }
+.estado.ok { background: #D4EBD8; } .estado.ok .punto { background: #2E8B57; animation: none; }
+.estado.mal { background: #F6D9D2; } .estado.mal .punto { background: #B43D27; animation: none; }
+.estado a { margin-left: auto; }
+@keyframes latido { 50% { opacity: .3; } }
+
+.panel { padding: 40px 0 120px; }
+.panel h1 { font: 400 clamp(34px, 4vw, 46px)/1.05 var(--serif); font-variation-settings: "SOFT" 100; color: var(--bosque); }
+.panel .nota { color: var(--suave); margin: 10px 0 24px; max-width: 46em; }
+.cargando { color: var(--suave); }
+
+/* Subir fotos */
+.soltar { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 130px; padding: 20px; border: 2px dashed var(--salvia); border-radius: 18px; background: #fff; text-align: center; cursor: pointer; transition: background .2s; }
+.soltar:hover, .soltar.encima { background: var(--salvia-c); }
+.soltar:focus-within { outline: 3px solid var(--ocre); outline-offset: 3px; }
+.soltar .grande { font-weight: 700; }
+.soltar .chica { font-size: 14px; color: var(--suave); }
+
+.lista-fotos { list-style: none; margin: 24px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.lista-fotos li { background: #fff; border-radius: 18px; overflow: hidden; border: 1px solid var(--linea); display: flex; flex-direction: column; }
+.lista-fotos li.oculta .marco img { opacity: .35; }
+.lista-fotos .marco { position: relative; aspect-ratio: 1; background: var(--salvia-c); }
+.lista-fotos .marco img { width: 100%; height: 100%; object-fit: cover; }
+.lista-fotos .tag { position: absolute; left: 10px; top: 10px; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; background: var(--bosque); color: var(--papel); }
+.lista-fotos .tag.nueva { background: var(--ocre); color: var(--bosque-2); }
+.lista-fotos .datos-foto { padding: 14px; display: grid; gap: 10px; flex: 1; }
+.lista-fotos label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: var(--suave); }
+.lista-fotos .campo, .lista-items .campo, .caja-datos .campo { padding: 10px 12px; font-size: 15px; border-radius: 12px; }
+.fila-botones { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: auto; }
+.fila-botones .opt { min-height: 36px; padding: 0 12px; font-size: 14px; }
+.quitar { margin-left: auto; border: 0; background: none; color: #A5402C; font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; cursor: pointer; padding: 6px 0; }
+
+/* Preguntas */
+.lista-items { list-style: none; margin: 0 0 24px; padding: 0; display: grid; gap: 14px; }
+.lista-items li { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+.lista-items label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: var(--suave); }
+.lista-items .fila-botones { grid-column: 1 / -1; }
+@media (max-width: 760px) { .lista-items li { grid-template-columns: 1fr; } }
+
+/* Datos */
+.caja-datos { background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 22px; display: grid; gap: 16px; max-width: 760px; margin: 20px 0 24px; }
+.caja-datos label { display: grid; gap: 5px; font-size: 13px; font-weight: 700; color: var(--suave); }
+.caja-datos h2 { font-size: 24px; color: var(--bosque); margin-top: 8px; }
+.interruptor { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 12px 0; border: 0; background: none; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.interruptor b { display: block; }
+.interruptor small { display: block; font-size: 14px; color: var(--suave); margin-top: 2px; }
+.perilla { flex: none; position: relative; width: 48px; height: 28px; border-radius: 14px; background: #C9CFC9; transition: background .2s; }
+.perilla::after { content: ""; position: absolute; left: 3px; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.interruptor[aria-checked="true"] .perilla { background: var(--bosque); }
+.interruptor[aria-checked="true"] .perilla::after { transform: translateX(20px); }
+
+.acciones-form { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+.guardar[disabled] { opacity: .5; cursor: progress; }
+
+@media (max-width: 760px) {
+  .cab .cont { height: auto; flex-wrap: wrap; padding: 10px 0; gap: 10px; }
+  .tabs-panel { order: 3; width: 100%; margin: 0; }
+  .usuario { margin-left: auto; }
+  .usuario a { display: none; }
+  .estado { top: 118px; }
+  .guardar { width: 100%; justify-content: center; }
+}

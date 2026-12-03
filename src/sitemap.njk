@@ -1,0 +1,19 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {%- for l in ["es", "en"] %}
+  <url>
+    <loc>{{ contenido[l].url | absoluta }}</loc>
+    <xhtml:link rel="alternate" hreflang="es-CL" href="{{ contenido.es.url | absoluta }}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="{{ contenido.en.url | absoluta }}"/>
+    {%- if l == "es" %}
+    {%- for u in entidades.escuela.image %}
+    <image:image><image:loc>{{ u }}</image:loc></image:image>
+    {%- endfor %}
+    {%- endif %}
+  </url>
+  {%- endfor %}
+</urlset>

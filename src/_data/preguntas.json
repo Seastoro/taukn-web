@@ -1,0 +1,44 @@
+[
+  {
+    "pregunta": "¿Qué edades reciben?",
+    "respuesta": "Recibimos a niñas y niños de 3 a 5 años.",
+    "pregunta_en": "What ages do you take?",
+    "respuesta_en": "We welcome children from 3 to 5 years old."
+  },
+  {
+    "pregunta": "¿Cuántos niños hay por grupo?",
+    "respuesta": "Trabajamos con grupos de 8 a 10 niñas y niños. Con un grupo chico podemos acompañar de cerca los procesos emocionales, los ritmos y los intereses de cada uno.",
+    "pregunta_en": "How many children are in each group?",
+    "respuesta_en": "Our groups have 8 to 10 children. A small group lets us closely follow each child's emotions, pace and interests."
+  },
+  {
+    "pregunta": "¿Dónde están?",
+    "respuesta": "En una parcela en el km 10 del camino Villarrica - Pucón, sector Lefún, comuna de Villarrica.",
+    "pregunta_en": "Where are you?",
+    "respuesta_en": "On a rural plot at km 10 of the Villarrica - Pucón road, Lefún area, Villarrica, Chile."
+  },
+  {
+    "pregunta": "¿En qué metodologías se basan?",
+    "respuesta": "Integramos tres: la inspiración Forest School (aulas naturales, juego libre y riesgo controlado), Reggio Emilia (la pedagogía de la escucha, con el entorno natural como «tercer educador») y las rutinas de pensamiento de Harvard Project Zero.",
+    "pregunta_en": "Which approaches do you follow?",
+    "respuesta_en": "We bring together three: Forest School (outdoor classrooms, free play and managed risk), Reggio Emilia (the pedagogy of listening, with nature as the «third teacher») and the thinking routines of Harvard's Project Zero."
+  },
+  {
+    "pregunta": "¿Quiénes acompañan a los niños?",
+    "respuesta": "Guías y educadoras que observan, escuchan y acompañan. Tienen formación en primeros auxilios en entornos naturales y en pedagogía del cuidado.",
+    "pregunta_en": "Who looks after the children?",
+    "respuesta_en": "Guides and educators who observe, listen and accompany. They are trained in wilderness first aid and in the pedagogy of care."
+  },
+  {
+    "pregunta": "¿Puedo conocer la escuela antes de matricular?",
+    "respuesta": "Sí. Coordinamos visitas guiadas a la parcela para que conozcas el entorno, converses con el equipo sobre la propuesta pedagógica y resuelvas tus dudas. Se agendan por WhatsApp.",
+    "pregunta_en": "Can I visit before enrolling?",
+    "respuesta_en": "Yes. We arrange guided visits so you can see the place, talk with the team about our approach and ask your questions. Book them on WhatsApp."
+  },
+  {
+    "pregunta": "¿Cómo sé si hay cupos?",
+    "respuesta": "Escríbenos por WhatsApp con la edad de tu hija o hijo y te contamos la disponibilidad del momento.",
+    "pregunta_en": "How do I know if there are places?",
+    "respuesta_en": "Message us on WhatsApp with your child's age and we'll tell you what is available."
+  }
+]

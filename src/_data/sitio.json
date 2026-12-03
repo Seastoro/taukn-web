@@ -1,0 +1,30 @@
+{
+  "nombre": "Taükn Bosque Escuela",
+  "nombre_corto": "Taükn",
+  "dominio": "https://taukn.cl",
+  "dominios_extra": [],
+  "alias": [
+    "Taukn",
+    "Taükn",
+    "Taukn Bosque Escuela",
+    "Taükn Escuela"
+  ],
+  "whatsapp": "56974038864",
+  "whatsapp_visible": "+56 9 7403 8864",
+  "instagram": "",
+  "instagram_usuario": "",
+  "perfiles": [],
+  "direccion": "Ruta Villarrica - Pucón km 10, sector Lefún",
+  "comuna": "Villarrica",
+  "region": "Región de La Araucanía",
+  "google_maps": "",
+  "edad_min": 3,
+  "edad_max": 5,
+  "grupo_min": 8,
+  "grupo_max": 10,
+  "aviso": {
+    "mostrar": false,
+    "texto": "",
+    "texto_en": ""
+  }
+}

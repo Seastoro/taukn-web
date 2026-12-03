@@ -1,0 +1,16 @@
+---
+layout: base.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+ld_extra: '<meta name="robots" content="noindex">'
+---
+{%- import "iconos.njk" as i -%}
+<section class="cont no-hay">
+  <p class="ey">Error 404</p>
+  <h1>Esa página no existe.</h1>
+  <p>Puede que la dirección haya cambiado. Todo lo de la escuela está en el inicio.</p>
+  <div class="acciones">
+    <a href="/" class="bt bt-o">Ir al inicio {{ i.flecha() }}</a>
+    <a href="/#visita" class="bt">Agendar una visita {{ i.flecha() }}</a>
+  </div>
+</section>
