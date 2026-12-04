@@ -3,16 +3,37 @@
     "lang": "es-CL",
     "og": "es_CL",
     "url": "/",
-    "otro": { "url": "/en/", "corto": "EN", "nombre": "English version", "lang": "en" },
+    "otro": {
+      "url": "/en/",
+      "corto": "EN",
+      "nombre": "English version",
+      "lang": "en"
+    },
     "titulo": "Taükn Bosque Escuela · Educación al aire libre en Villarrica, de 3 a 5 años",
     "descripcion": "Bosque escuela en Lefún, camino Villarrica - Pucón. Niñas y niños de 3 a 5 años aprenden en aulas naturales, en grupos de 8 a 10. Agenda tu visita por WhatsApp.",
     "og_alt": "Niñas y niños de Taükn juegan en la orilla del lago Villarrica, con la cordillera atrás",
     "saltar": "Ir al contenido",
     "nav": [
-      ["#escuela", "La escuela"],
-      ["#filosofia", "Filosofía"],
-      ["#fotos", "Fotos"],
-      ["#preguntas", "Preguntas"]
+      [
+        "#escuela",
+        "La escuela"
+      ],
+      [
+        "#filosofia",
+        "Filosofía"
+      ],
+      [
+        "#fotos",
+        "Fotos"
+      ],
+      [
+        "/bitacora/",
+        "Bitácora"
+      ],
+      [
+        "#preguntas",
+        "Preguntas"
+      ]
     ],
     "nav_visita": "Agendar visita",
     "hero": {
@@ -75,10 +96,22 @@
       ],
       "dim_titulo": "Cultivamos cuatro dimensiones del ser",
       "dimensiones": [
-        ["Física", "Desarrollan la motricidad y el equilibrio."],
-        ["Socioemocional", "Crecen en empatía y resiliencia."],
-        ["Cognitiva", "Despiertan la curiosidad y el pensamiento."],
-        ["Ecológica", "Aprenden a respetar la biodiversidad."]
+        [
+          "Física",
+          "Desarrollan la motricidad y el equilibrio."
+        ],
+        [
+          "Socioemocional",
+          "Crecen en empatía y resiliencia."
+        ],
+        [
+          "Cognitiva",
+          "Despiertan la curiosidad y el pensamiento."
+        ],
+        [
+          "Ecológica",
+          "Aprenden a respetar la biodiversidad."
+        ]
       ]
     },
     "fotos": {
@@ -110,11 +143,24 @@
       "hijo": "¿Cómo se llama tu hija o hijo?",
       "hijo_ph": "Opcional",
       "edad": "¿Qué edad tiene?",
-      "edades": ["Menos de 3", "3 años", "4 años", "5 años"],
+      "edades": [
+        "Menos de 3",
+        "3 años",
+        "4 años",
+        "5 años"
+      ],
       "quiero": "¿Qué te gustaría?",
-      "opciones": ["Visitar la escuela", "Consultar cupos", "Las dos cosas"],
+      "opciones": [
+        "Visitar la escuela",
+        "Consultar cupos",
+        "Las dos cosas"
+      ],
       "horario": "¿Cuándo te acomoda la visita?",
-      "horarios": ["En la mañana", "En la tarde", "Me adapto"],
+      "horarios": [
+        "En la mañana",
+        "En la tarde",
+        "Me adapto"
+      ],
       "comentario": "¿Algo que quieras contarnos?",
       "comentario_ph": "Ej: venimos llegando a Pucón y buscamos un espacio al aire libre para nuestra hija.",
       "vista": "Esto nos llega por WhatsApp",
@@ -140,22 +186,63 @@
       "visita": "Agendar una visita",
       "arriba": "Volver arriba",
       "maps": "Abrir en Google Maps"
+    },
+    "bitacora": {
+      "ey": "Bitácora",
+      "h1": "Bitácora de Taükn: crianza, juego y educación al aire libre",
+      "titulo": "Escribimos sobre lo que vivimos en el bosque.",
+      "bajada": "Artículos del equipo sobre crianza, juego libre, naturaleza y la propuesta pedagógica de la escuela.",
+      "meta_titulo": "Bitácora · Artículos sobre crianza y educación al aire libre · Taükn Bosque Escuela",
+      "meta_descripcion": "Artículos de Taükn Bosque Escuela (Villarrica) sobre crianza, juego libre, naturaleza y educación inicial al aire libre.",
+      "vacio": "Muy pronto publicamos el primer artículo.",
+      "leer": "Leer el artículo",
+      "ver_todo": "Ver toda la bitácora",
+      "inicio_h2": "Escribimos sobre lo que vivimos en el bosque.",
+      "volver": "Volver a la bitácora",
+      "por": "Por",
+      "mas": "Sigue leyendo",
+      "cta_h2": "¿Quieres conocer la escuela?",
+      "cta_texto": "Coordinamos visitas a la parcela en el sector Lefún, en el km 10 del camino Villarrica - Pucón.",
+      "cta_btn": "Agendar una visita",
+      "minutos": "min de lectura"
     }
   },
   "en": {
     "lang": "en",
     "og": "en_US",
     "url": "/en/",
-    "otro": { "url": "/", "corto": "ES", "nombre": "Versión en español", "lang": "es" },
+    "otro": {
+      "url": "/",
+      "corto": "ES",
+      "nombre": "Versión en español",
+      "lang": "es"
+    },
     "titulo": "Taükn Forest School · Outdoor early years education in Villarrica, Chile (ages 3–5)",
     "descripcion": "Forest school near Villarrica and Pucón, Chile. Children aged 3 to 5 learn in outdoor classrooms, in groups of 8 to 10. Book a visit on WhatsApp.",
     "og_alt": "Taükn children play on the shore of Lake Villarrica, with the mountains behind",
     "saltar": "Skip to content",
     "nav": [
-      ["#escuela", "The school"],
-      ["#filosofia", "Approach"],
-      ["#fotos", "Photos"],
-      ["#preguntas", "FAQ"]
+      [
+        "#escuela",
+        "The school"
+      ],
+      [
+        "#filosofia",
+        "Approach"
+      ],
+      [
+        "#fotos",
+        "Photos"
+      ],
+      [
+        "/bitacora/",
+        "Journal",
+        "es"
+      ],
+      [
+        "#preguntas",
+        "FAQ"
+      ]
     ],
     "nav_visita": "Book a visit",
     "hero": {
@@ -218,10 +305,22 @@
       ],
       "dim_titulo": "We nurture four sides of every child",
       "dimensiones": [
-        ["Physical", "They build motor skills and balance."],
-        ["Social and emotional", "They grow in empathy and resilience."],
-        ["Cognitive", "They wake up curiosity and thinking."],
-        ["Ecological", "They learn to respect biodiversity."]
+        [
+          "Physical",
+          "They build motor skills and balance."
+        ],
+        [
+          "Social and emotional",
+          "They grow in empathy and resilience."
+        ],
+        [
+          "Cognitive",
+          "They wake up curiosity and thinking."
+        ],
+        [
+          "Ecological",
+          "They learn to respect biodiversity."
+        ]
       ]
     },
     "fotos": {
@@ -253,11 +352,24 @@
       "hijo": "What's your child's name?",
       "hijo_ph": "Optional",
       "edad": "How old is your child?",
-      "edades": ["Under 3", "3", "4", "5"],
+      "edades": [
+        "Under 3",
+        "3",
+        "4",
+        "5"
+      ],
       "quiero": "What would you like?",
-      "opciones": ["Visit the school", "Ask about places", "Both"],
+      "opciones": [
+        "Visit the school",
+        "Ask about places",
+        "Both"
+      ],
       "horario": "When suits you for a visit?",
-      "horarios": ["Morning", "Afternoon", "Either"],
+      "horarios": [
+        "Morning",
+        "Afternoon",
+        "Either"
+      ],
       "comentario": "Anything you'd like to tell us?",
       "comentario_ph": "E.g. we've just moved to Pucón and we're looking for an outdoor school for our daughter.",
       "vista": "This is the WhatsApp message we'll get",

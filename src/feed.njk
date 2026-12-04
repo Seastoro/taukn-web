@@ -1,0 +1,23 @@
+---
+permalink: /bitacora/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Bitácora de {{ sitio.nombre }}</title>
+    <link>{{ "/bitacora/" | absoluta }}</link>
+    <atom:link href="{{ "/bitacora/feed.xml" | absoluta }}" rel="self" type="application/rss+xml"/>
+    <description>{{ contenido.es.bitacora.meta_descripcion }}</description>
+    <language>es-CL</language>
+    {%- for a in collections.articulos %}
+    <item>
+      <title>{{ a.data.titulo | esc }}</title>
+      <link>{{ a.url | absoluta }}</link>
+      <guid isPermaLink="true">{{ a.url | absoluta }}</guid>
+      <pubDate>{{ a.data.fecha | fechaRss }}</pubDate>
+      <description>{{ a.data.resumen | esc }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

@@ -6,24 +6,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>{{ C.titulo }}</title>
-<meta name="description" content="{{ C.descripcion }}">
-<link rel="canonical" href="{{ C.url | absoluta }}">
+{%- set t = meta_titulo or C.titulo -%}
+{%- set d = meta_descripcion or C.descripcion -%}
+{%- set canon = (page.url if meta_titulo else C.url) | absoluta -%}
+<title>{{ t }}</title>
+<meta name="description" content="{{ d | esc }}">
+<link rel="canonical" href="{{ canon }}">
+{%- if inicio %}
 <link rel="alternate" hreflang="es-CL" href="{{ contenido.es.url | absoluta }}">
 <link rel="alternate" hreflang="en" href="{{ contenido.en.url | absoluta }}">
 <link rel="alternate" hreflang="x-default" href="{{ contenido.es.url | absoluta }}">
+{%- endif %}
+<link rel="alternate" type="application/rss+xml" title="Bitácora de {{ sitio.nombre }}" href="/bitacora/feed.xml">
 {%- if demo %}
 <meta name="robots" content="noindex, nofollow">
 {%- endif %}
 <meta name="theme-color" content="#24382F">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ og_tipo or 'website' }}">
 <meta property="og:locale" content="{{ C.og }}">
 <meta property="og:site_name" content="{{ sitio.nombre }}">
-<meta property="og:title" content="{{ C.titulo }}">
-<meta property="og:description" content="{{ C.descripcion }}">
-<meta property="og:url" content="{{ C.url | absoluta }}">
-<meta property="og:image" content="{% fotoUrl "/fotos/escuela/lago-villarrica.jpg", 1600, true %}">
-<meta property="og:image:alt" content="{{ C.og_alt | esc }}">
+<meta property="og:title" content="{{ t | esc }}">
+<meta property="og:description" content="{{ d | esc }}">
+<meta property="og:url" content="{{ canon }}">
+{%- set og_img = meta_imagen or "/fotos/escuela/lago-villarrica.jpg" %}
+<meta property="og:image" content="{% fotoUrl og_img, 1600, true %}">
+<meta property="og:image:alt" content="{{ (meta_imagen_alt or C.og_alt) | esc }}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -44,7 +51,7 @@
     <a href="{{ C.url }}" class="marca" aria-label="{{ sitio.nombre }}"><img src="/logo.svg" alt="" width="132" height="59"></a>
     <nav class="nav" aria-label="{{ 'Main' if idioma == 'en' else 'Principal' }}">
       {%- for n in C.nav %}
-      <a href="{{ C.url }}{{ n[0] }}">{{ n[1] }}</a>
+      <a href="{{ (C.url + n[0]) if n[0][0] == '#' else n[0] }}"{% if n[2] %} hreflang="{{ n[2] }}"{% endif %}{% if n[0][0] != '#' and page.url.startsWith(n[0]) %} aria-current="page"{% endif %}>{{ n[1] }}</a>
       {%- endfor %}
     </nav>
     <div class="cab-der">

@@ -1,5 +1,6 @@
 ---
 layout: base.njk
+inicio: true
 idiomas: ["es", "en"]
 pagination:
   data: idiomas
@@ -120,6 +121,23 @@ permalink: "{{ contenido[idioma].url }}"
     <blockquote class="rv"><p>“{{ C.comunidad.cita }}”</p></blockquote>
   </div>
 </section>
+
+{%- if not en and collections.articulos.length %}
+{%- set B = contenido.es.bitacora %}
+<section class="bitacora-lista en-inicio" aria-labelledby="bitacora-t">
+  <div class="cont">
+    <div class="cab-sec cab-fila rv">
+      <div>
+        <p class="ey">{{ B.ey }}</p>
+        <h2 id="bitacora-t">{{ B.inicio_h2 }}</h2>
+      </div>
+      <a href="/bitacora/" class="enlace">{{ B.ver_todo }} {{ i.flecha(12) }}</a>
+    </div>
+    {%- set lista = collections.articulos.slice(0, 3) %}
+    {% include "tarjetas-bitacora.njk" %}
+  </div>
+</section>
+{%- endif %}
 
 <section id="preguntas" class="preguntas" aria-labelledby="preguntas-t">
   <div class="cont preguntas-in">

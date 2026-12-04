@@ -1,34 +1,8 @@
 import { HtmlBasePlugin } from "@11ty/eleventy";
 import Image from "@11ty/eleventy-img";
-import path from "node:path";
 import fs from "node:fs";
 
-// Dirección del sitio: la de src/_data/sitio.json («dominio»), salvo que la publicación entregue otra.
-const sitio = JSON.parse(fs.readFileSync(new URL("./src/_data/sitio.json", import.meta.url), "utf8"));
-const PREFIJO = process.env.PATH_PREFIX || "/";
-const URL_SITIO = (process.env.SITE_URL || sitio.dominio || "http://localhost:8080").replace(/\/$/, "");
-const base = PREFIJO.endsWith("/") ? PREFIJO : PREFIJO + "/";
-
-// Cada foto se publica en WebP a tres anchos: 480 (grilla), 960 y 1600 (portada y vista completa).
-const ANCHOS = [480, 960, 1600, "auto"]; // «auto»: también el ancho original, si es menor que 1600
-const existe = (src) => src && fs.existsSync(path.join("src", src));
-const procesar = (src, widths = ANCHOS) =>
-  Image(path.join("src", src), {
-    widths,
-    formats: ["webp"],
-    outputDir: "_site/img/",
-    urlPath: "/img/",
-    sharpOptions: { autoOrient: true },
-    filenameFormat: (id, s, width, format) => `${path.basename(s, path.extname(s))}-${width}.${format}`,
-  });
-
-// Dirección completa de una foto a un ancho («» si no existe)
-const urlFoto = async (src, ancho = 1600) => {
-  if (!existe(src)) return "";
-  const m = await procesar(src);
-  const v = m.webp.find((x) => x.width >= ancho) || m.webp[m.webp.length - 1];
-  return URL_SITIO + v.url;
-};
+import { sitio, URL_SITIO, base, existe, procesar, urlFoto } from "./lib/fotos.js";
 
 const galeriaPublicada = () => {
   const g = JSON.parse(fs.readFileSync("src/_data/galeria.json", "utf8"));
@@ -81,6 +55,8 @@ export default function (eleventyConfig) {
   eleventyConfig.ignores.add("src/google*.html");
   // Clave de IndexNow (Bing y otros): un .txt con 32 caracteres hexadecimales en la raíz
   eleventyConfig.addPassthroughCopy("src/[0-9a-f]*.txt");
+  // Fotos dentro del texto de los artículos (el panel ya las sube achicadas y en WebP)
+  eleventyConfig.addPassthroughCopy("src/fotos/bitacora");
   eleventyConfig.addWatchTarget("src/css/");
   eleventyConfig.addWatchTarget("src/js/");
 
@@ -96,6 +72,31 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("esc", esc);
   eleventyConfig.addFilter("fecha_anio", () => new Date().getFullYear());
   eleventyConfig.addFilter("mapa", (s) => s.google_maps || "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(`${s.direccion}, ${s.comuna}, Chile`));
+
+  // Bitácora: artículos publicados, del más nuevo al más antiguo
+  eleventyConfig.addCollection("articulos", (api) =>
+    api.getFilteredByGlob("src/bitacora/*.md")
+      .filter((a) => a.data.publicado !== false)
+      .sort((a, b) => String(b.data.fecha).localeCompare(String(a.data.fecha)) || a.data.titulo.localeCompare(b.data.titulo)));
+
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  eleventyConfig.addFilter("fechaLarga", (f) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(f || ""));
+    return m ? `${+m[3]} de ${MESES[+m[2] - 1]} de ${m[1]}` : "";
+  });
+  eleventyConfig.addFilter("fechaRss", (f) => new Date(String(f) + "T12:00:00-03:00").toUTCString());
+  eleventyConfig.addFilter("minutos", (html) => Math.max(1, Math.round(String(html || "").replace(/<[^>]+>/g, " ").split(/\s+/).filter(Boolean).length / 200)));
+  eleventyConfig.addFilter("sinEtiquetas", (html) => String(html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim());
+
+  // Las fotos dentro de los artículos cargan a medida que se baja
+  eleventyConfig.amendLibrary("md", (md) => {
+    const img = md.renderer.rules.image;
+    md.renderer.rules.image = (tokens, idx, opts, env, self) => {
+      tokens[idx].attrSet("loading", "lazy");
+      tokens[idx].attrSet("decoding", "async");
+      return img(tokens, idx, opts, env, self);
+    };
+  });
 
   // Foto optimizada: {% foto src, alt, sizes, clase, carga %}
   eleventyConfig.addAsyncShortcode("foto", async (src, alt = "", sizes = "100vw", clase = "", carga = "lazy") => {

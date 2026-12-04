@@ -30,6 +30,7 @@
       <a href="../" class="marca" aria-label="Ver el sitio"><img src="../logo.svg" alt="" width="132" height="59"></a>
       <nav class="tabs-panel" aria-label="Secciones del panel">
         <button type="button" class="opt" data-tab="fotos" aria-pressed="true">Fotos</button>
+        <button type="button" class="opt" data-tab="bitacora" aria-pressed="false">Bitácora</button>
         <button type="button" class="opt" data-tab="preguntas" aria-pressed="false">Preguntas</button>
         <button type="button" class="opt" data-tab="datos" aria-pressed="false">Aviso y datos</button>
       </nav>
@@ -60,6 +61,15 @@
       </label>
       <ul class="lista-fotos" data-fotos></ul>
       <div class="acciones-form"><button type="button" class="bt guardar" data-guardar="fotos">Guardar fotos</button></div>
+    </section>
+
+    <!-- BITÁCORA -->
+    <section data-seccion="bitacora" hidden>
+      <p class="ey">Bitácora</p>
+      <h1>Artículos</h1>
+      <p class="nota">Cada artículo tiene su propia página en el sitio y aparece en Google. Los tres más nuevos salen también en el inicio.</p>
+      <div data-bit-lista></div>
+      <div data-bit-editor hidden></div>
     </section>
 
     <!-- PREGUNTAS -->

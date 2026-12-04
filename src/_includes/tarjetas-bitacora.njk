@@ -1,0 +1,16 @@
+{#- Tarjetas de artículos. Antes de incluir: set lista (artículos) y B (textos de la bitácora). -#}
+<ul class="tarjetas">
+  {%- for a in lista %}
+  <li class="rv">
+    <a href="{{ a.url }}" class="tarjeta">
+      <div class="tarjeta-foto">{{ a.data.portada_tarjeta | safe }}</div>
+      <div class="tarjeta-txt">
+        <p class="fecha"><time datetime="{{ a.data.fecha }}">{{ a.data.fecha | fechaLarga }}</time></p>
+        <h3>{{ a.data.titulo }}</h3>
+        <p>{{ a.data.resumen }}</p>
+        <span class="enlace">{{ B.leer }} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </div>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

@@ -1,0 +1,71 @@
+---
+layout: base.njk
+---
+{%- import "iconos.njk" as i -%}
+{%- set B = contenido.es.bitacora -%}
+{%- set otros = [] -%}
+{%- for a in collections.articulos -%}{%- if a.url != page.url and otros.length < 3 -%}{%- set _x = otros.push(a) -%}{%- endif -%}{%- endfor -%}
+{%- set urlArt = page.url | absoluta -%}
+{{ {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BlogPosting",
+      "@id": urlArt + "#articulo",
+      "headline": titulo,
+      "description": resumen,
+      "datePublished": fecha,
+      "dateModified": actualizado or fecha,
+      "inLanguage": "es-CL",
+      "mainEntityOfPage": urlArt,
+      "image": portada_url,
+      "author": { "@type": "Organization", "name": autoria or sitio.nombre, "url": "/" | absoluta },
+      "publisher": { "@id": entidades.id.escuela },
+      "isPartOf": { "@id": ("/bitacora/" | absoluta) + "#blog" },
+      "wordCount": content | sinEtiquetas | wordcount
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "/" | absoluta },
+        { "@type": "ListItem", "position": 2, "name": "Bitácora", "item": "/bitacora/" | absoluta },
+        { "@type": "ListItem", "position": 3, "name": titulo, "item": urlArt }
+      ]
+    }
+  ]
+} | ld | safe }}
+
+<article class="articulo">
+  <header class="cont art-cab">
+    <nav class="migas" aria-label="Ruta"><a href="/">Inicio</a> <span aria-hidden="true">/</span> <a href="/bitacora/">Bitácora</a></nav>
+    <h1>{{ titulo }}</h1>
+    <p class="bajada">{{ resumen }}</p>
+    <p class="art-meta">
+      <time datetime="{{ fecha }}">{{ fecha | fechaLarga }}</time>
+      <span aria-hidden="true">·</span> {{ content | minutos }} {{ B.minutos }}
+      {%- if autoria %} <span aria-hidden="true">·</span> {{ B.por }} {{ autoria }}{% endif %}
+    </p>
+  </header>
+  {%- if portada %}
+  <figure class="cont art-portada">
+    {% foto portada, portada_texto or "", "(max-width: 1180px) 100vw, 1180px", "", "eager" %}
+  </figure>
+  {%- endif %}
+  <div class="cont prosa">
+    {{ content | safe }}
+  </div>
+</article>
+
+<section class="art-cta">
+  <div class="cont">
+    <h2>{{ B.cta_h2 }}</h2>
+    <p>{{ B.cta_texto }}</p>
+    <div class="acciones">
+      <a href="/#visita" class="bt bt-claro">{{ B.cta_btn }} {{ i.flecha() }}</a>
+      <a href="https://wa.me/{{ sitio.whatsapp }}" class="bt bt-o-claro">{{ i.wa() }} WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+{%- set lista = otros %}
+{% include "mas-articulos.njk" %}

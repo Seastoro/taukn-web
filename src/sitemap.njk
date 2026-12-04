@@ -16,4 +16,19 @@ eleventyExcludeFromCollections: true
     {%- endif %}
   </url>
   {%- endfor %}
+  {%- if collections.articulos.length %}
+  <url>
+    <loc>{{ "/bitacora/" | absoluta }}</loc>
+    <lastmod>{{ collections.articulos[0].data.actualizado or collections.articulos[0].data.fecha }}</lastmod>
+  </url>
+  {%- endif %}
+  {%- for a in collections.articulos %}
+  <url>
+    <loc>{{ a.url | absoluta }}</loc>
+    <lastmod>{{ a.data.actualizado or a.data.fecha }}</lastmod>
+    {%- if a.data.portada_url %}
+    <image:image><image:loc>{{ a.data.portada_url }}</image:loc></image:image>
+    {%- endif %}
+  </url>
+  {%- endfor %}
 </urlset>

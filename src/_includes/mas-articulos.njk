@@ -1,0 +1,10 @@
+{#- Otros artículos al final de cada artículo. Antes de incluir: set lista y B. -#}
+{%- if lista.length %}
+<section class="bitacora-lista mas-articulos">
+  <div class="cont">
+    <div class="cab-sec"><p class="ey">{{ B.mas }}</p></div>
+    {% include "tarjetas-bitacora.njk" %}
+    <a href="/bitacora/" class="enlace">{{ B.volver }} <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</section>
+{%- endif %}

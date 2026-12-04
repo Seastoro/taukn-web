@@ -18,6 +18,7 @@
       if (v === undefined || v === null || v === false) continue;
       if (k === "class") n.className = v;
       else if (k === "text") n.textContent = v;
+      else if (k === "value") n.value = v;
       else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
       else if (k in n && typeof v !== "string") n[k] = v;
       else n.setAttribute(k, v === true ? "" : v);
@@ -118,10 +119,10 @@
   async function guardarCon(fn) {
     if (ocupado) return;
     ocupado = true;
-    $$("[data-guardar]").forEach((b) => (b.disabled = true));
+    $$("[data-guardar],[data-guardar-art]").forEach((b) => (b.disabled = true));
     try { await fn(); }
     catch (e) { aviso("No se pudo guardar. " + (e.message || e), "mal"); }
-    finally { ocupado = false; $$("[data-guardar]").forEach((b) => (b.disabled = false)); }
+    finally { ocupado = false; $$("[data-guardar],[data-guardar-art]").forEach((b) => (b.disabled = false)); }
   }
 
   // ───────── Fotos ─────────
@@ -280,6 +281,233 @@
     seguirPublicacion(sha, BASE);
   }
 
+  // ───────── Bitácora (src/bitacora/<slug>.md) ─────────
+  // Cada artículo: front matter con titulo, resumen, fecha, portada, portada_texto, autoria, publicado, actualizado; abajo el texto en Markdown.
+  let articulos = [];
+  let editando = null; // artículo abierto en el editor
+  const hoy = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+  const fechaLarga = (f) => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(f || "")); return m ? `${+m[3]} de ${MESES[+m[2] - 1]} de ${m[1]}` : String(f || ""); };
+  const pendientes = new Map(); // ruta pública → { blob, ext, url } de fotos aún no subidas
+
+  function valorYaml(s) {
+    s = s.trim();
+    if (/^".*"$/.test(s)) { try { return JSON.parse(s); } catch (e) { return s.slice(1, -1); } }
+    if (/^'.*'$/.test(s)) return s.slice(1, -1).replace(/''/g, "'");
+    if (s === "true") return true;
+    if (s === "false") return false;
+    return s;
+  }
+  function leerArticulo(txt, slugArchivo) {
+    const m = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/.exec(txt);
+    const d = { slug: slugArchivo, titulo: "", resumen: "", fecha: hoy(), portada: "", portada_texto: "", autoria: "", publicado: true, actualizado: "", texto: "" };
+    if (!m) { d.texto = txt; return d; }
+    for (const linea of m[1].split(/\r?\n/)) {
+      const kv = /^([A-Za-z_]\w*):\s*(.*)$/.exec(linea);
+      if (kv) d[kv[1]] = valorYaml(kv[2]);
+    }
+    d.texto = m[2].replace(/^\s+|\s+$/g, "");
+    return d;
+  }
+  const q = (v) => JSON.stringify(String(v ?? ""));
+  function escribirArticulo(a) {
+    return ["---",
+      `titulo: ${q(a.titulo)}`, `resumen: ${q(a.resumen)}`, `fecha: ${q(a.fecha)}`,
+      ...(a.actualizado ? [`actualizado: ${q(a.actualizado)}`] : []),
+      `portada: ${q(a.portada)}`, `portada_texto: ${q(a.portada_texto)}`,
+      ...(a.autoria ? [`autoria: ${q(a.autoria)}`] : []),
+      `publicado: ${a.publicado === false ? "false" : "true"}`,
+      "---", "", a.texto.trim(), ""].join("\n");
+  }
+  const rutaArticulo = (slug) => `src/bitacora/${slug}.md`;
+  const fotosDe = (a) => [a.portada, ...[...String(a.texto).matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)].map((m) => m[1])].filter((p) => p && p.startsWith("/fotos/bitacora/"));
+
+  // Foto dentro de la bitácora: la nueva se ve desde el navegador; la ya subida, desde el sitio o desde GitHub
+  function srcBitacora(pub) {
+    if (pendientes.has(pub)) return pendientes.get(pub).url;
+    if (vistaLocal.has(pub)) return vistaLocal.get(pub);
+    return BASE + pub.replace(/^\//, "");
+  }
+  function imgBitacora(pub, alt = "") {
+    const i = el("img", { src: srcBitacora(pub), alt, loading: "lazy" });
+    i.addEventListener("error", () => { if (!i.dataset.cruda) { i.dataset.cruda = "1"; i.src = urlCruda(pub); } });
+    return i;
+  }
+
+  // Vista previa: Markdown sencillo (títulos, negrita, cursiva, enlaces, listas, citas y fotos)
+  function vistaPrevia(md) {
+    const escH = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const enLinea = (t) => escH(t)
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (_, alt, src) => `<img alt="${alt}" src="${escH(srcBitacora(src.replace(/&amp;/g, "&")))}">`)
+      .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, t2, u) => /^(https?:|\/|#|mailto:)/.test(u) ? `<a href="${u}" target="_blank" rel="noopener">${t2}</a>` : t2)
+      .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+    return String(md || "").split(/\n{2,}/).map((b) => {
+      b = b.trim(); if (!b) return "";
+      if (/^### /.test(b)) return `<h3>${enLinea(b.slice(4))}</h3>`;
+      if (/^## /.test(b)) return `<h2>${enLinea(b.slice(3))}</h2>`;
+      if (/^(- |\* )/m.test(b) && b.split("\n").every((l) => /^(- |\* )/.test(l))) return `<ul>${b.split("\n").map((l) => `<li>${enLinea(l.slice(2))}</li>`).join("")}</ul>`;
+      if (/^\d+\. /.test(b) && b.split("\n").every((l) => /^\d+\. /.test(l))) return `<ol>${b.split("\n").map((l) => `<li>${enLinea(l.replace(/^\d+\. /, ""))}</li>`).join("")}</ol>`;
+      if (/^> /.test(b)) return `<blockquote><p>${enLinea(b.replace(/^> ?/gm, ""))}</p></blockquote>`;
+      return `<p>${enLinea(b).replace(/\n/g, "<br>")}</p>`;
+    }).join("");
+  }
+
+  function pintarListaBitacora() {
+    $("[data-bit-editor]").hidden = true;
+    const caja = $("[data-bit-lista]"); caja.hidden = false;
+    const orden = [...articulos].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    caja.replaceChildren(
+      el("div", { class: "acciones-form" }, [el("button", { type: "button", class: "bt", text: "Escribir un artículo nuevo", onclick: () => abrirArticulo(null) })]),
+      orden.length ? el("ul", { class: "lista-articulos" }, orden.map((a) => el("li", {}, [
+        el("div", { class: "art-mini" }, [a.portada ? imgBitacora(a.portada, "") : el("span")]),
+        el("div", { class: "art-datos" }, [
+          el("p", { class: "fecha", text: fechaLarga(a.fecha) + (a.publicado === false ? " · Borrador" : " · Publicado") }),
+          el("h3", { text: a.titulo || "(sin título)" }),
+          el("p", { text: a.resumen || "" }),
+        ]),
+        el("div", { class: "fila-botones" }, [
+          el("button", { type: "button", class: "opt", text: "Editar", onclick: () => abrirArticulo(a) }),
+          a.publicado !== false && rutas.has(rutaArticulo(a.slug)) ? el("a", { href: `${BASE}bitacora/${a.slug}/`, target: "_blank", rel: "noopener", class: "opt ver", text: "Ver ↗" }) : null,
+        ]),
+      ]))) : el("p", { class: "nota", text: "Todavía no hay artículos. Escribe el primero." }),
+    );
+  }
+
+  function abrirArticulo(a) {
+    editando = a ? { ...a, nuevo: false, original: { ...a } } : { slug: "", titulo: "", resumen: "", fecha: hoy(), portada: "", portada_texto: "", autoria: "Equipo Taükn", publicado: true, actualizado: "", texto: "", nuevo: true, original: null };
+    pintarEditor();
+    window.scrollTo(0, 0);
+  }
+
+  function pintarEditor() {
+    const a = editando;
+    $("[data-bit-lista]").hidden = true;
+    const caja = $("[data-bit-editor]"); caja.hidden = false;
+    const area = el("textarea", { class: "campo texto-art", rows: 18, value: a.texto, placeholder: "Escribe acá. Deja una línea en blanco entre párrafos.", oninput: (e) => { a.texto = e.target.value; } });
+    const previa = el("div", { class: "prosa previa", hidden: true });
+    const envolver = (antes, despues = antes, ejemplo = "texto") => {
+      const i = area.selectionStart, f = area.selectionEnd, sel = area.value.slice(i, f) || ejemplo;
+      area.setRangeText(antes + sel + despues, i, f, "end"); area.focus(); a.texto = area.value;
+    };
+    const lineaInicio = (marca) => {
+      const i = area.selectionStart, ini = area.value.lastIndexOf("\n", i - 1) + 1;
+      area.setRangeText(marca, ini, ini, "end"); area.focus(); a.texto = area.value;
+    };
+    const fotoTexto = el("input", { type: "file", accept: "image/*", class: "sr", onchange: async (e) => {
+      const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+      try {
+        const lista = await prepararFoto(file);
+        const pub = `/fotos/bitacora/${a.slug || slug(a.titulo) || "articulo"}-${azar()}.${lista.ext}`;
+        pendientes.set(pub, lista);
+        const desc = prompt("¿Qué se ve en la foto? (lo leen Google y los lectores de pantalla)") || "";
+        const i = area.selectionStart;
+        area.setRangeText(`\n\n![${desc.replace(/[\[\]]/g, "")}](${pub})\n\n`, i, i, "end"); a.texto = area.value; area.focus();
+      } catch (err) { aviso(err.message, "mal"); }
+    } });
+    const barra = el("div", { class: "barra-md", role: "toolbar", "aria-label": "Formato del texto" }, [
+      el("button", { type: "button", class: "opt", text: "Subtítulo", onclick: () => lineaInicio("## ") }),
+      el("button", { type: "button", class: "opt", text: "Subtítulo chico", onclick: () => lineaInicio("### ") }),
+      el("button", { type: "button", class: "opt", text: "Negrita", onclick: () => envolver("**") }),
+      el("button", { type: "button", class: "opt", text: "Cursiva", onclick: () => envolver("*") }),
+      el("button", { type: "button", class: "opt", text: "Lista", onclick: () => lineaInicio("- ") }),
+      el("button", { type: "button", class: "opt", text: "Cita", onclick: () => lineaInicio("> ") }),
+      el("button", { type: "button", class: "opt", text: "Enlace", onclick: () => {
+        const u = prompt("Dirección del enlace (empieza con https://)"); if (!u) return;
+        envolver("[", `](${u.trim()})`, "texto del enlace");
+      } }),
+      el("label", { class: "opt subir-foto" }, ["Foto", fotoTexto]),
+      el("button", { type: "button", class: "opt", "aria-pressed": "false", text: "Vista previa", onclick: (e) => {
+        const ver = previa.hidden; previa.hidden = !ver; area.hidden = ver;
+        e.currentTarget.setAttribute("aria-pressed", ver ? "true" : "false");
+        if (ver) previa.innerHTML = vistaPrevia(a.texto);
+      } }),
+    ]);
+
+    // Portada
+    const marcoPortada = el("div", { class: "portada-art" }, [a.portada ? imgBitacora(a.portada, "") : el("span", { class: "sin-portada", text: "Sin foto de portada" })]);
+    const portadaInput = el("input", { type: "file", accept: "image/*", class: "sr", onchange: async (e) => {
+      const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+      try {
+        const lista = await prepararFoto(file);
+        const pub = `/fotos/bitacora/${a.slug || slug(a.titulo) || "articulo"}-${azar()}.${lista.ext}`;
+        pendientes.set(pub, lista); a.portada = pub; pintarEditor();
+      } catch (err) { aviso(err.message, "mal"); }
+    } });
+
+    const sw = el("button", { type: "button", role: "switch", class: "interruptor", "aria-checked": a.publicado !== false ? "true" : "false",
+      onclick: () => { a.publicado = a.publicado === false; sw.setAttribute("aria-checked", a.publicado ? "true" : "false"); } },
+      [el("span", {}, [el("b", { text: "Publicado" }), el("small", { text: "Si lo apagas, queda guardado como borrador y no se ve en el sitio." })]), el("span", { class: "perilla", "aria-hidden": "true" })]);
+
+    caja.replaceChildren(
+      el("button", { type: "button", class: "enlace volver", text: "← Volver a los artículos", onclick: () => { if (confirm("¿Volver sin guardar los cambios?")) pintarListaBitacora(); } }),
+      el("h2", { text: a.nuevo ? "Artículo nuevo" : "Editar artículo" }),
+      el("div", { class: "caja-datos editor-art" }, [
+        campoTexto(a, "titulo", "Título", "Ej: ¿Qué pasa en el bosque cuando llueve?"),
+        campoTexto(a, "resumen", "Resumen (dos o tres líneas; sale en la lista y en Google)", "", true),
+        el("div", { class: "dos-col" }, [
+          el("label", {}, ["Fecha", el("input", { class: "campo", type: "date", value: a.fecha, oninput: (e) => { a.fecha = e.target.value; } })]),
+          campoTexto(a, "autoria", "Quién lo escribe (opcional)", "Equipo Taükn"),
+        ]),
+        el("div", { class: "portada-fila" }, [
+          marcoPortada,
+          el("div", { class: "portada-datos" }, [
+            el("label", { class: "bt bt-o bt-s subir-portada" }, [a.portada ? "Cambiar la foto de portada" : "Elegir foto de portada", portadaInput]),
+            campoTexto(a, "portada_texto", "Qué se ve en la foto", "Ej: El grupo camina entre los árboles"),
+          ]),
+        ]),
+        el("div", {}, [el("p", { class: "etq", text: "Texto del artículo" }), barra, area, previa]),
+        sw,
+      ]),
+      el("div", { class: "acciones-form" }, [
+        a.nuevo ? el("span") : el("button", { type: "button", class: "quitar", text: "Borrar este artículo", onclick: () => guardarCon(() => borrarArticulo(a)) }),
+        el("button", { type: "button", class: "bt guardar", "data-guardar-art": "", text: "Guardar artículo", onclick: () => guardarCon(guardarArticulo) }),
+      ]),
+    );
+  }
+
+  async function guardarArticulo() {
+    const a = editando;
+    a.titulo = a.titulo.trim(); a.resumen = a.resumen.trim();
+    if (!a.titulo) { aviso("Falta el título.", "mal"); return; }
+    if (!a.resumen) { aviso("Falta el resumen: es lo que se ve en la lista y en Google.", "mal"); return; }
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(a.fecha)) { aviso("Revisa la fecha.", "mal"); return; }
+    if (!a.texto.trim()) { aviso("Falta el texto del artículo.", "mal"); return; }
+    if (a.portada && !a.portada_texto.trim()) { aviso("Escribe qué se ve en la foto de portada.", "mal"); return; }
+    if (a.nuevo) {
+      let base = slug(a.titulo, 70) || "articulo", s = base, n = 2;
+      while (rutas.has(rutaArticulo(s)) || articulos.some((x) => x.slug === s)) s = `${base}-${n++}`;
+      a.slug = s;
+    } else if (a.publicado !== false && a.fecha !== hoy()) a.actualizado = hoy();
+    aviso(pendientes.size ? "Subiendo fotos y guardando…" : "Guardando…");
+    const usadas = fotosDe(a);
+    const cambios = [];
+    for (const pub of usadas) {
+      const p = pendientes.get(pub); if (!p) continue;
+      cambios.push({ ruta: "src" + pub, b64: await aBase64(p.blob) });
+    }
+    // Fotos que el artículo ya no usa (portada cambiada o foto borrada del texto)
+    if (a.original) fotosDe(a.original).filter((p) => !usadas.includes(p)).forEach((p) => cambios.push({ ruta: "src" + p, borrar: true }));
+    const limpio = { slug: a.slug, titulo: a.titulo, resumen: a.resumen, fecha: a.fecha, actualizado: a.actualizado || "", portada: a.portada, portada_texto: a.portada_texto.trim(), autoria: String(a.autoria || "").trim(), publicado: a.publicado !== false, texto: a.texto.trim() };
+    cambios.push({ ruta: rutaArticulo(a.slug), texto: escribirArticulo(limpio) });
+    const sha = await commit(cambios, `Panel: ${a.nuevo ? "nuevo artículo" : "edita el artículo"} «${a.titulo}»`);
+    usadas.forEach((pub) => { const p = pendientes.get(pub); if (p) { vistaLocal.set(pub, p.url); pendientes.delete(pub); } });
+    articulos = articulos.filter((x) => x.slug !== a.slug).concat([limpio]);
+    editando = { ...limpio, nuevo: false, original: { ...limpio } };
+    pintarListaBitacora();
+    seguirPublicacion(sha, limpio.publicado ? `${BASE}bitacora/${a.slug}/` : `${BASE}bitacora/`);
+  }
+
+  async function borrarArticulo(a) {
+    if (!confirm(`¿Borrar «${a.titulo}»? No se puede deshacer desde el panel.`)) return;
+    aviso("Borrando…");
+    const cambios = [{ ruta: rutaArticulo(a.slug), borrar: true }, ...fotosDe(a.original || a).map((p) => ({ ruta: "src" + p, borrar: true }))];
+    const sha = await commit(cambios, `Panel: borra el artículo «${a.titulo}»`);
+    articulos = articulos.filter((x) => x.slug !== a.slug);
+    pintarListaBitacora();
+    seguirPublicacion(sha, `${BASE}bitacora/`);
+  }
+
   $$("[data-guardar]").forEach((b) => b.addEventListener("click", () => guardarCon(
     { fotos: guardarFotos, preguntas: guardarPreguntas, datos: guardarDatos }[b.dataset.guardar])));
 
@@ -311,7 +539,7 @@
     mostrar("entrar");
   }
   function irA(tab) {
-    if (!["fotos", "preguntas", "datos"].includes(tab)) tab = "fotos";
+    if (!["fotos", "bitacora", "preguntas", "datos"].includes(tab)) tab = "fotos";
     $$("[data-tab]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tab === tab ? "true" : "false"));
     $$("[data-seccion]").forEach((s) => (s.hidden = s.dataset.seccion !== tab));
     history.replaceState(null, "", "#" + tab);
@@ -335,8 +563,10 @@
       const leer = async (p) => JSON.parse(await gh(`/repos/${REPO}/contents/${p}?ref=${head}`, { raw: true }));
       [galeria, preguntas, sitio] = await Promise.all([leer(ARCH.fotos), leer(ARCH.preguntas), leer(ARCH.datos)]);
       fotosOriginales = galeria.map((f) => f.foto);
+      const mds = [...rutas].filter((p) => /^src\/bitacora\/[^/]+\.md$/.test(p));
+      articulos = await Promise.all(mds.map(async (p) => leerArticulo(await gh(`/repos/${REPO}/contents/${p}?ref=${head}`, { raw: true }), p.split("/").pop().replace(/\.md$/, ""))));
       $("[data-cargando]").hidden = true;
-      pintarFotos(); pintarPreguntas(); pintarDatos();
+      pintarFotos(); pintarPreguntas(); pintarDatos(); pintarListaBitacora();
       irA(location.hash.slice(1));
     } catch (e) {
       $("[data-cargando]").textContent = "No pude cargar el sitio. " + (e.message || e);

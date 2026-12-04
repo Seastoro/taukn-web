@@ -1,0 +1,32 @@
+---
+layout: base.njk
+permalink: /bitacora/
+eleventyComputed:
+  meta_titulo: "{{ contenido.es.bitacora.meta_titulo }}"
+  meta_descripcion: "{{ contenido.es.bitacora.meta_descripcion }}"
+---
+{%- set B = contenido.es.bitacora -%}
+{%- set items = [] -%}
+{%- for a in collections.articulos -%}
+{%- set _x = items.push({ "@type": "ListItem", "position": loop.index, "url": a.url | absoluta, "name": a.data.titulo }) -%}
+{%- endfor -%}
+{{ { "@context": "https://schema.org", "@type": "Blog", "@id": ("/bitacora/" | absoluta) + "#blog", "name": "Bitácora de " + sitio.nombre, "description": B.meta_descripcion, "url": "/bitacora/" | absoluta, "inLanguage": "es-CL", "publisher": { "@id": entidades.id.escuela }, "mainEntity": { "@type": "ItemList", "itemListElement": items } } | ld | safe }}
+
+<section class="bitacora-cab">
+  <div class="cont">
+    <h1 class="ey">{{ B.h1 }}</h1>
+    <p class="tit">{{ B.titulo }}</p>
+    <p class="bajada">{{ B.bajada }}</p>
+  </div>
+</section>
+
+<section class="bitacora-lista">
+  <div class="cont">
+    {%- if collections.articulos.length %}
+    {%- set lista = collections.articulos %}
+    {% include "tarjetas-bitacora.njk" %}
+    {%- else %}
+    <p class="vacio">{{ B.vacio }}</p>
+    {%- endif %}
+  </div>
+</section>

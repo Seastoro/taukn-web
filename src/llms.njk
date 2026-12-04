@@ -19,6 +19,14 @@ eleventyExcludeFromCollections: true
 
 - [Inicio]({{ "/" | absoluta }}): la escuela, filosofía, cómo acompañan, fotos, preguntas frecuentes y formulario para agendar una visita
 - [English]({{ "/en/" | absoluta }}): the same page in English
+- [Bitácora]({{ "/bitacora/" | absoluta }}): artículos del equipo sobre crianza, juego y educación al aire libre
+{%- if collections.articulos.length %}
+
+## Artículos
+{% for a in collections.articulos %}
+- [{{ a.data.titulo }}]({{ a.url | absoluta }}) ({{ a.data.fecha }}): {{ a.data.resumen }}
+{%- endfor %}
+{%- endif %}
 
 ## Preguntas frecuentes
 {% for f in preguntas %}
