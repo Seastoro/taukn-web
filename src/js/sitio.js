@@ -11,6 +11,18 @@
   const sombra = () => cab && cab.classList.toggle("sombra", scrollY > 8);
   addEventListener("scroll", sombra, { passive: true }); sombra();
 
+  // Menú del celular
+  const menuBt = $("[data-menu]");
+  if (menuBt && cab) {
+    const nav = $("#menu");
+    const poner = (abrir) => { cab.classList.toggle("abierto", abrir); menuBt.setAttribute("aria-expanded", abrir ? "true" : "false"); };
+    menuBt.addEventListener("click", () => poner(menuBt.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) poner(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && cab.classList.contains("abierto")) { poner(false); menuBt.focus(); } });
+    document.addEventListener("click", (e) => { if (cab.classList.contains("abierto") && !cab.contains(e.target)) poner(false); });
+    matchMedia("(min-width: 921px)").addEventListener("change", (m) => { if (m.matches) poner(false); });
+  }
+
   // Aparición al bajar
   const rv = $$(".rv");
   if ("IntersectionObserver" in window) {

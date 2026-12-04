@@ -71,7 +71,26 @@ button.bt { font-family: inherit; cursor: pointer; }
 .cab-der { display: flex; align-items: center; gap: 14px; }
 .idioma { font-weight: 700; font-size: 14px; text-decoration: none; color: var(--suave); border: 1.5px solid var(--linea); border-radius: 999px; padding: 6px 11px; }
 .idioma:hover { color: var(--tinta); border-color: var(--tinta); }
-@media (max-width: 920px) { .nav { display: none; } .cab-der { margin-left: auto; } }
+.menu-bt, .nav-cta { display: none; }
+@media (max-width: 920px) {
+  .cab-der { margin-left: auto; }
+  .menu-bt { display: inline-flex; align-items: center; gap: 9px; min-height: 42px; padding: 0 14px; border-radius: 999px; border: 1.5px solid var(--bosque); background: transparent; color: var(--bosque); font: 700 15px/1 var(--sans); cursor: pointer; }
+  .menu-ico { position: relative; width: 18px; height: 12px; }
+  .menu-ico i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: currentColor; transition: transform .25s, opacity .2s, top .25s; }
+  .menu-ico i:nth-child(1) { top: 0; } .menu-ico i:nth-child(2) { top: 5px; } .menu-ico i:nth-child(3) { top: 10px; }
+  .cab.abierto .menu-bt { background: var(--bosque); color: var(--papel); }
+  .cab.abierto .menu-ico i:nth-child(1) { top: 5px; transform: rotate(45deg); }
+  .cab.abierto .menu-ico i:nth-child(2) { opacity: 0; }
+  .cab.abierto .menu-ico i:nth-child(3) { top: 5px; transform: rotate(-45deg); }
+  /* El menú se despliega bajo la cabecera */
+  .nav { position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; gap: 0; padding: 8px 20px 22px; background: var(--papel); border-bottom: 1px solid var(--linea); box-shadow: 0 24px 40px -24px rgba(31, 44, 37, .35); max-height: calc(100vh - 76px); overflow-y: auto; }
+  .js .nav { display: none; }
+  .cab.abierto .nav { display: flex; }
+  .nav a { padding: 15px 4px; font: 400 24px/1.2 var(--serif); font-variation-settings: "SOFT" 100; color: var(--bosque); border-bottom: 1px solid var(--linea); }
+  .nav a[aria-current="page"] { text-decoration: none; color: var(--ocre-t); }
+  .nav .nav-cta { display: inline-flex; justify-content: center; margin-top: 18px; padding: 0 24px; font: 700 16px/1 var(--sans); color: var(--papel); border-bottom: 2px solid var(--bosque); }
+}
+@media (max-width: 560px) { .cab-cta { display: none; } }
 @media (max-width: 420px) { .marca img { width: 100px; } .cab .cont { gap: 12px; } }
 
 /* Portada */

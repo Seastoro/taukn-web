@@ -49,14 +49,16 @@
 <header class="cab" data-cab>
   <div class="cont">
     <a href="{{ C.url }}" class="marca" aria-label="{{ sitio.nombre }}"><img src="/logo.svg" alt="" width="132" height="59"></a>
-    <nav class="nav" aria-label="{{ 'Main' if idioma == 'en' else 'Principal' }}">
+    <nav class="nav" id="menu" aria-label="{{ 'Main' if idioma == 'en' else 'Principal' }}">
       {%- for n in C.nav %}
       <a href="{{ (C.url + n[0]) if n[0][0] == '#' else n[0] }}"{% if n[2] %} hreflang="{{ n[2] }}"{% endif %}{% if n[0][0] != '#' and page.url.startsWith(n[0]) %} aria-current="page"{% endif %}>{{ n[1] }}</a>
       {%- endfor %}
+      <a href="{{ C.url }}#visita" class="bt nav-cta">{{ C.nav_visita }}</a>
     </nav>
     <div class="cab-der">
       <a href="{{ C.otro.url }}" class="idioma" hreflang="{{ C.otro.lang }}" lang="{{ C.otro.lang }}" aria-label="{{ C.otro.nombre }}">{{ C.otro.corto }}</a>
-      <a href="{{ C.url }}#visita" class="bt bt-s">{{ C.nav_visita }}</a>
+      <a href="{{ C.url }}#visita" class="bt bt-s cab-cta">{{ C.nav_visita }}</a>
+      <button type="button" class="menu-bt" data-menu aria-expanded="false" aria-controls="menu"><span class="menu-ico" aria-hidden="true"><i></i><i></i><i></i></span>{{ "Menu" if idioma == "en" else "Menú" }}</button>
     </div>
   </div>
 </header>
